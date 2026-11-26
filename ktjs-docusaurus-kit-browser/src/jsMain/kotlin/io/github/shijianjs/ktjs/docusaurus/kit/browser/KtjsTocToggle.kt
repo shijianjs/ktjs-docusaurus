@@ -35,9 +35,11 @@ import web.cssom.PropertyName
 import web.cssom.Transition
 import web.cssom.TransitionTimingFunction
 import web.cssom.deg
+import web.cssom.important
 import web.cssom.integer
 import web.cssom.minus
 import web.cssom.number
+import web.cssom.pct
 import web.cssom.plus
 import web.cssom.px
 import web.cssom.rem
@@ -169,7 +171,7 @@ class KtjsTocToggle : CustomElementAdapter() {
 
         column?.let { element ->
             if (value) {
-                element.style.setProperty(COLUMN_WIDTH_NAME, COLLAPSED_WIDTH)
+                element.inlineStyle[columnWidth] = 2.5.rem
                 element.inlineStyle.padding = Padding(0.px, 0.px)
             } else {
                 element.style.removeProperty(COLUMN_WIDTH_NAME)
@@ -181,9 +183,9 @@ class KtjsTocToggle : CustomElementAdapter() {
 
         article?.let { element ->
             // Docusaurus pins the article to 75% with `!important` in a hashed CSS module, so the
-            // override needs the same priority.
+            // override needs the same priority: `important(…)` keeps the value typed and appends it.
             if (value) {
-                element.style.setProperty("max-width", "100%", "important")
+                element.inlineStyle.maxWidth = important(100.pct)
             } else {
                 element.style.removeProperty("max-width")
             }
@@ -231,8 +233,6 @@ class KtjsTocToggle : CustomElementAdapter() {
         const val DEFAULT_STORAGE_KEY: String = "ktjs:toc-collapsed"
 
         private const val TOC_ID = "ktjs-doc-toc"
-        private const val COLUMN_WIDTH_NAME = "--ifm-col-width"
-        private const val COLLAPSED_WIDTH = "2.5rem"
     }
 }
 
@@ -244,6 +244,9 @@ class KtjsTocToggle : CustomElementAdapter() {
 
     private val surfaceHook = CustomPropertyName<Color>("--ifm-background-surface-color")
     private val textHook = CustomPropertyName<Color>("--ifm-font-color-base")
+    /** The column width is inline-only, so it is set through the typed custom-property slot. */
+    private const val COLUMN_WIDTH_NAME = "--ifm-col-width"
+    private val columnWidth = CustomPropertyName<Length>(COLUMN_WIDTH_NAME)
 
     /**
      * What the button cannot express inline, and what the state has to say about it: the pin
