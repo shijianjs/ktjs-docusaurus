@@ -171,7 +171,10 @@ class KtjsTocToggle : CustomElementAdapter() {
 
         column?.let { element ->
             if (value) {
-                element.inlineStyle[columnWidth] = 2.5.rem
+                // A custom property cannot go through the typed index: `CustomProperties.set` compiles
+                // to `style[name] = value`, and `CSSStyleDeclaration` ignores an index write for `--*`.
+                // `setProperty(name, value)` is the only path that reaches the declaration.
+                element.style.setProperty(COLUMN_WIDTH_NAME, "2.5rem")
                 element.inlineStyle.padding = Padding(0.px, 0.px)
             } else {
                 element.style.removeProperty(COLUMN_WIDTH_NAME)
@@ -246,7 +249,6 @@ class KtjsTocToggle : CustomElementAdapter() {
     private val textHook = CustomPropertyName<Color>("--ifm-font-color-base")
     /** The column width is inline-only, so it is set through the typed custom-property slot. */
     private const val COLUMN_WIDTH_NAME = "--ifm-col-width"
-    private val columnWidth = CustomPropertyName<Length>(COLUMN_WIDTH_NAME)
 
     /**
      * What the button cannot express inline, and what the state has to say about it: the pin
