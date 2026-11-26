@@ -9,6 +9,7 @@ import io.github.shijianjs.ktjs.dom.css.dsl.invoke
 import io.github.shijianjs.ktjs.dom.css.dsl.pseudos
 import io.github.shijianjs.ktjs.dom.css.cssSheet
 import io.github.shijianjs.ktjs.dom.element.inlineStyle
+import io.github.shijianjs.ktjs.dom.element.setCustomProperty
 import js.globals.globalThis
 import js.reflect.Reflect
 import kotlin.js.JsName
@@ -171,13 +172,12 @@ class KtjsTocToggle : CustomElementAdapter() {
 
         column?.let { element ->
             if (value) {
-                // A custom property cannot go through the typed index: `CustomProperties.set` compiles
-                // to `style[name] = value`, and `CSSStyleDeclaration` ignores an index write for `--*`.
-                // `setProperty(name, value)` is the only path that reaches the declaration.
-                element.style.setProperty(COLUMN_WIDTH_NAME, "2.5rem")
+                // Custom properties go through setCustomProperty: the typed index would land as an
+                // expando on the declaration instead of a declaration.
+                element.setCustomProperty(COLUMN_WIDTH, 2.5.rem)
                 element.inlineStyle.padding = Padding(0.px, 0.px)
             } else {
-                element.style.removeProperty(COLUMN_WIDTH_NAME)
+                element.setCustomProperty(COLUMN_WIDTH, null)
                 element.style.removeProperty("padding")
             }
         }
@@ -248,7 +248,7 @@ class KtjsTocToggle : CustomElementAdapter() {
     private val surfaceHook = CustomPropertyName<Color>("--ifm-background-surface-color")
     private val textHook = CustomPropertyName<Color>("--ifm-font-color-base")
     /** The column width is inline-only, so it is set through the typed custom-property slot. */
-    private const val COLUMN_WIDTH_NAME = "--ifm-col-width"
+    private val COLUMN_WIDTH: CustomPropertyName<Length> = CustomPropertyName("--ifm-col-width")
 
     /**
      * What the button cannot express inline, and what the state has to say about it: the pin
