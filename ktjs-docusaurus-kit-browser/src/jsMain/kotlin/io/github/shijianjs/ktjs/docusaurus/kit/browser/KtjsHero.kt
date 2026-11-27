@@ -167,7 +167,7 @@ class KtjsHero : CustomElementAdapter() {
                 columnGap = 1.rem
                 marginTop = 2.25.rem
             }
-            appendChild(HtmlTagName.slot.createElement<HTMLSlotElement> { name = "action" })
+            appendChild(HtmlTagName.slot.createElement<HTMLSlotElement> { name = KtjsHeroSlots.action })
         }
         badges = HtmlTagName.div.createElement {
             inlineStyle.apply {
@@ -179,7 +179,7 @@ class KtjsHero : CustomElementAdapter() {
                 columnGap = 0.5.rem
                 marginTop = 2.rem
             }
-            appendChild(HtmlTagName.slot.createElement<HTMLSlotElement> { name = "badge" })
+            appendChild(HtmlTagName.slot.createElement<HTMLSlotElement> { name = KtjsHeroSlots.badge })
         }
         val inner = HtmlTagName.div.createElement {
             inlineStyle.maxWidth = 46.rem
@@ -221,8 +221,8 @@ class KtjsHero : CustomElementAdapter() {
         for (index in 0 until children.length) {
             val child = children.item(index) ?: continue
             when (child.tagName.lowercase()) {
-                KTJS_ACTION_TAG -> child.slot = "action"
-                KTJS_BADGE_TAG -> child.slot = "badge"
+                KTJS_ACTION_TAG -> child.slot = KtjsHeroSlots.action
+                KTJS_BADGE_TAG -> child.slot = KtjsHeroSlots.badge
             }
         }
     }
