@@ -44,7 +44,7 @@ class MyPanelBridge : BridgeHTMLElement() {
         console.log("MyPanelBridge connected!")
         // The call that overflowed in MyPanelFn: now a plain native method call.
         console.log("MyPanelBridge spans=" + html.querySelectorAll("span").length)
-        html.setAttribute("data-ok", "true")
+        html.dataset["ok"] = "true"
         html.innerHTML = HtmlSource("MyPanelBridge content!")
     }
 

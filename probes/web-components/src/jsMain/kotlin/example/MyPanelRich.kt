@@ -39,7 +39,7 @@ class MyPanelRich : RichHTMLElement() {
         console.log("MyPanelRich connected!")
         // No cast: these resolve against the interfaces above.
         console.log("MyPanelRich spans=" + querySelectorAll("span").length)
-        setAttribute("data-ok", "true")
+        dataset["ok"] = "true"
         innerHTML = HtmlSource("MyPanelRich content!")
     }
 

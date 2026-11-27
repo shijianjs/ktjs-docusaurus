@@ -27,7 +27,7 @@ class MyPanelMixed : BridgeHTMLElement(), BridgeWithoutElement {
         console.log("MyPanelMixed style.color=" + style.color)
         // Element members are not in the interface, so they go through the extension property.
         console.log("MyPanelMixed spans=" + html.querySelectorAll("span").length)
-        html.setAttribute("data-ok", "true")
+        html.dataset["ok"] = "true"
     }
 
     companion object {

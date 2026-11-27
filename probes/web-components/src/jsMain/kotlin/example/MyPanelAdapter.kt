@@ -41,7 +41,7 @@ class MyPanelAdapter : CustomElementAdapter() {
         val animation = animate(keyframes, 100.0)
         console.log("MyPanelAdapter animate=" + jsTypeOf(animation))
 
-        setAttribute("data-ok", "true")
+        dataset["ok"] = "true"
         // Kept in the DOM so the probe page can assert data-ok; `remove()` is covered by other probes.
         console.log("MyPanelAdapter bridgeless ok")
     }

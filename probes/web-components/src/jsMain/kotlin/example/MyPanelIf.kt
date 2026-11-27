@@ -20,7 +20,7 @@ class MyPanelIf : BridgeHTMLElement(), CustomElement {
         console.log("MyPanelIf connected!")
         // Reached through the extension property, no per-class accessor needed.
         console.log("MyPanelIf spans=" + html.querySelectorAll("span").length)
-        html.setAttribute("data-ok", "true")
+        html.dataset["ok"] = "true"
     }
 
     companion object {
