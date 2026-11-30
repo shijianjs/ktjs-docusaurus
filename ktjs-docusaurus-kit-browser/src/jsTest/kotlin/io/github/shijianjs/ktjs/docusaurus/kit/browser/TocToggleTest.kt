@@ -1,5 +1,6 @@
 package io.github.shijianjs.ktjs.docusaurus.kit.browser
 
+import io.github.shijianjs.ktjs.docusaurus.kit.browser.toc.KtjsTocToggle
 import io.github.shijianjs.ktjs.dom.element.createElement
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest

@@ -188,9 +188,12 @@ headTags = arrayOf(
 
 | 位置 | 放什么 | 例子 |
 | --- | --- | --- |
-| 元素构造函数里的 `inlineStyle.apply { … }` | 一条普通声明能表达的全部 | `display = Display.flex`、`padding = Padding(1.5.rem)`、`color = accent` |
-| 该组件自己的一份 sheet（`cssSheet { … }`，放在它的 `companion object` 里） | 内联表达不了的：`:hover`、`::before`、`@media`、`@supports` | 按钮的悬停配色、hero 的两个光斑 |
-| 所有元素都 adopt 的 sheet | 所有元素都需要、或好几个确实共享的 | `HomeReset.kt` 里的 `box-sizing` 与 `:host { display: block }` |
+| 元素自己的一份 sheet + 每个节点一个语义 class（`cssSheet { … }`，与元素同一个文件） | 一切静态声明：盒模型、间距、字号、颜色、网格，以及 `:hover` / `::before` / `@media` / `@supports` | `ktjs-hero-logo` 承担浮动与投影；`ktjs-feature-card` 承担悬停抬起 |
+| 节点上的 `inlineStyle` | 只有运行时才定得下来的值 | TOC 折叠控件写的列宽与偏移：它改的目录列与列表属于 Docusaurus、在它的 shadow root 之外，本包的 class 到不了那里 |
+| 所有元素都 adopt 的 sheet | 所有元素都需要、或两个分区确实共享的 | `Reset.kt` 里的 `box-sizing` 与 `:host { display: block }`；两个分区共用的色带在 `home/section/Section.kt` |
+
+所以节点上只带 class：声明按元素类各解析一次、一份 sheet 服务所有实例，而不是 N 个节点各背一份同样的
+`style` 属性。
 
 取值都是有类型的（`Display.flex`、`1.5.rem`、`Color("var(--ktjs-accent, …)")`、`clamp(…)`），不手拼字符串。
 `ktjs-dom-kit` 提供两个机制：`HTMLElement.inlineStyle`，把元素自己的 `CSSStyleDeclaration` 看成
@@ -219,27 +222,31 @@ private val SHEET: CSSStyleSheet = cssSheet {
 `radialGradient` / `colorStop`（cssom 只有线性与角度渐变）、`webkitBackgroundClip`（前缀属性缺失）、
 `pointerEventsNone`（取值联合里只有 SVG 那批）。包括 hero 在内，每个元素都用同一种方式写 sheet。
 
+`important(…)` 只属于这条文本管线，不能用在直接赋值上：它把标志拼进**值**里（`"100% !important"`），
+而 CSSOM 会把它当成非法属性值整条丢掉、不报错。内联确实需要优先级时，把优先级作为第三个参数传：
+`style.setProperty("max-width", "100%", "important")`。
+
 ## 从 Kotlin 用
 
 在代码里搭一个分区用的是同一批元素——创建、设属性、append：
 
 ```kotlin
-val hero = KtjsHero.NAME.createElement {
+val hero = KtjsHero.NAME {
     logoSrc = "img/ktjs-docusaurus-logo.png"
     titleText = "my-project"
-}
-hero.appendChild(
-    KtjsAction.NAME.createElement {
+    +KtjsAction.NAME {
         kind = ActionKind.Primary
         href = "docs/intro"
         textContent = "Get started"
-    },
-)
+    }
+}
 host.appendChild(hero)
 ```
 
-属性写入的就是同名 attribute，所以这样得到的就是 MDX 产出的那个元素。`TagName<T>.createElement { }` 是
-`document.createElement(TagName<T>)` 的类型安全包装；回调拿到的是具体的元素类型。
+属性写入的就是同名 attribute，所以这样得到的就是 MDX 产出的那个元素。`NAME { … }` 就是
+`TagName<T>.createElement { … }`，只是写成对标签本身的调用：标签决定元素类型，块里的
+`+KtjsAction.NAME { … }` 把子节点挂到当前元素上，不必再写一遍父节点。两种写法都由 `ktjs-dom-kit` 提供，
+本模块的分区用的是调用式这种。
 
 ### 满宽色带需要站点补一条规则
 

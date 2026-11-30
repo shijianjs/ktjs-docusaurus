@@ -202,9 +202,12 @@ Styles live where the element is written, in three grades:
 
 | Where | What goes there | Example |
 | --- | --- | --- |
-| `inlineStyle.apply { … }` in the element's constructor | everything a plain declaration can say | `display = Display.flex`, `padding = Padding(1.5.rem)`, `color = accent` |
-| one sheet of that element's own (`cssSheet { … }` in its `companion object`) | what inline styles cannot: `:hover`, `::before`, `@media`, `@supports` | the button's hover colours, the hero's glow blobs |
-| the sheet every element adopts | what all of them need, or what several genuinely share | `box-sizing` and `:host { display: block }` in `HomeReset.kt` |
+| the element's own sheet, plus one semantic class per node it paints (`cssSheet { … }` at file level) | everything static: box, spacing, type, colours, grid, and `:hover` / `::before` / `@media` / `@supports` | `ktjs-hero-logo` carries the float and the drop shadow; `ktjs-feature-card` carries its hover lift |
+| `inlineStyle` on a node | only a value that is decided at runtime | the TOC toggle's width and offset writes: the column and the list it restyles belong to Docusaurus, sit outside its shadow root, and no class of this bundle reaches them |
+| the sheets every element adopts | what all of them need, or what the band of two sections genuinely shares | `box-sizing` and `:host { display: block }` in `Reset.kt`; the band in `home/section/Section.kt` |
+
+So a node carries a class and nothing else: the declarations are parsed once per element class and one
+sheet serves every instance, instead of N nodes each carrying a copy of the same `style` attribute.
 
 Values are typed (`Display.flex`, `1.5.rem`, `Color("var(--ktjs-accent, …)")`, `clamp(…)`), never
 strings built by hand. `ktjs-dom-kit` exposes the mechanics: `HTMLElement.inlineStyle`, the element's
@@ -234,6 +237,11 @@ private val SHEET: CSSStyleSheet = cssSheet {
 names, values, units and pseudo-class structure come from types; the only strings left are the theme's
 custom property names; state variants come from `Pseudos` + `pseudo` / `pseudos` in the same package.
 
+`important(…)` belongs to that text pipeline, not to inline assignment: it appends the flag to the
+*value* (`"100% !important"`), and CSSOM rejects that as a property value — the declaration disappears
+without an error. Where an inline declaration really needs the priority, pass it as the third
+argument: `style.setProperty("max-width", "100%", "important")`.
+
 What cssom does not model lives in `ktjs-dom-kit`'s own `css` package instead of back in a string:
 `radialGradient` / `colorStop` (cssom ships the linear and angular shapes only),
 `webkitBackgroundClip` (the prefixed property is missing) and `pointerEventsNone` (the value union
@@ -244,23 +252,22 @@ lists only the SVG keywords). Every element, the hero included, builds its sheet
 Building a section in code uses the same elements — create, set attributes, append:
 
 ```kotlin
-val hero = KtjsHero.NAME.createElement {
+val hero = KtjsHero.NAME {
     logoSrc = "img/ktjs-docusaurus-logo.png"
     titleText = "my-project"
-}
-hero.appendChild(
-    KtjsAction.NAME.createElement {
+    +KtjsAction.NAME {
         kind = ActionKind.Primary
         href = "docs/intro"
         textContent = "Get started"
-    },
-)
+    }
+}
 host.appendChild(hero)
 ```
 
-The properties write the attributes, so this is the same element MDX produces. `TagName<T>.createElement { }`
-is the typed wrapper over `document.createElement(TagName<T>)`; the callback receives the concrete
-element type.
+The properties write the attributes, so this is the same element MDX produces. `NAME { … }` is
+`TagName<T>.createElement { … }` spelled as a call on the tag itself: the tag decides the element
+type, and inside the block `+KtjsAction.NAME { … }` appends a child instead of naming the parent
+again. Both spellings exist in `ktjs-dom-kit`; the call form is the one the sections are written in.
 
 ### Full-bleed bands need one site rule
 

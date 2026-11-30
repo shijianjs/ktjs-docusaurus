@@ -106,9 +106,10 @@ npm 包拆模块的原因。
 ### 页面用 MDX，不用 tsx
 
 首页这类「静态为主 + 少量动态」的页面用 `src/jsMain/resources/pages/index.mdx`，标签是**真正的自定义
-元素**：`<ktjs-hero>` / `<ktjs-features>` / `<ktjs-next-steps>`，类在 `ktjs-docusaurus-kit-browser` 里，
-`connectedCallback` 读属性与子标签、建一次分区、丢掉声明式子节点（`data-ktjs-read` 防重）。做法与
-duckfn 站点一致。
+元素**：`<ktjs-hero>` / `<ktjs-features>` / `<ktjs-next-steps>`，类在 `ktjs-docusaurus-kit-browser` 里。
+结构在构造函数里建完（shadow root 里，light DOM 保持为空）；`connectedCallback` 只做一次性的事：
+读属性、把 hero 的子标签按 tag 写进各自的 `slot`。**声明式子节点不删**——它们是 React 管理的节点，
+删掉会让 fiber 树与真实 DOM 失配；需要隐藏时用 CSS。
 
 现在的实现是「JS 桥接 + client module 注册」，两条硬约束都有实测依据：
 
@@ -168,6 +169,12 @@ duckfn 站点一致。
      它的 Kotlin API，而 executable 的链接才会跑 webpack 把 npm 依赖（`iconify-icon`）内联进一个
      `.js` 文件。顶层 `class X extends HTMLElement` 会被 Node 求值，所以它**不能**进 `docs` 站的
      依赖图。**不发布**：这是本站的 UI，不是通用契约，其他项目从 kit 的 klib 里取那个 `.js` 资源使用。
+
+     包按业务分，不按技术类型分：根包只放模块级共享物（`Main.kt` 入口、`Registry.kt` 注册、
+     `Reset.kt` 共享 reset、`Theme.kt` 主题 token）；`home/hero/` 是 hero 与它的两个子元素
+     （action / badge，槽名与子标签名在 `HeroSlots.kt`）；`home/section/` 是两个分区共用的色带外壳，
+     `home/section/sections/` 是它的两个使用者（features + feature、next-steps + step）；
+     `toc/` 是目录折叠控件。一对多（外壳与使用者）分两级，其余一层就够。
    - `ktjs-dom-kit`：**不在这个仓库里**（2026-11-13 搬走）。通用 DOM 基类（`CustomElementAdapter`）、挂
      shadow root 的 `attachShadowRoot` / `attachStyledShadow(vararg CSSStyleSheet)`、`HTMLElement.inlineStyle`
      （`csstype.Properties` 视图）、`loadjs` 加载器的封装（`dom.loadjs` 包）都在
@@ -180,7 +187,8 @@ duckfn 站点一致。
 
     **组件的属性用 `attr` 委托**（`ktjs-dom-kit`）：`var titleText: String by attr("title") { change -> … }`。
     属性是唯一状态——getter 读 attribute、setter 写 attribute，不另存字段；外部 `setAttribute` 由
-    `CustomElementAdapter` 的 `MutationObserver` 在微任务里上报，`connectedCallback` 里调一次
+    浏览器的 `attributeChangedCallback` **同步**上报（`observedAttributes` 由处理器从 `by attr`
+    声明生成），`connectedCallback` 里调一次
     `applyInitialAttributes()` 把解析好的标记喂给回调（幂等）。默认值只读、不自动写进 HTML，需要写入时
     显式 `applyInitialAttributes(writeDefaults = true)`。属性名默认字段名转小写中划线，原生拼写
     （`tabindex`、`title`）要显式给名。四条实测约束：委托属性**必须**带 `@JsName`，否则 Kotlin/JS 只生成
@@ -644,12 +652,12 @@ update(data) { this.replaceChildren(); this.render(data); }   // 禁止
 
 ### 状态挂在宿主元素上，不用外部容器
 
-「跟着某个 DOM 元素走」的状态（分区实例、一次性消费标记）直接存在元素自身：一个 `external
-interface` 声明私有字段，`unsafeCast` 过去读写，元素被移除时状态随之释放。
+「跟着某个 DOM 元素走」的状态（建好的节点、找到的外部布局节点）直接存在元素自身：元素实例就是它那份
+状态的唯一持有者，元素被移除时状态随之释放。`KtjsTocToggle` 的 `column` / `list` / `article` 三个字段
+就是例子——它们在 `connectedCallback` 里按位置找到，`disconnectedCallback` 里清空。
 
 外部 `MutableMap<HTMLElement, …>` 会把每个宿主都强引用住——文档站每次进首页都新建一批元素，导航几次
-就攒下一堆永不回收的实例。`connectedCallback` 需要「找到自己上次建的那个分区」时，用元素上的字段而不是
-全局索引（见 `ktjs-docusaurus-kit-browser/.../HomeElementRegistry.kt` 的 `HomeHostState`）。
+就攒下一堆永不回收的实例。所以不要为了「下次还能找到」把元素登记进全局索引。
 
 ### 组件用 class，但不建通用组件基类
 
@@ -659,7 +667,14 @@ interface` 声明私有字段，`unsafeCast` 过去读写，元素被移除时�
 
 ### 样式默认私有，外提要有理由
 
-样式先落在它自己身上：能用一条普通声明表达的写内联，内联表达不了的（`:hover`、`::before`、`@media`）写成这个组件自己的小段 CSS。不要顺手提取共享样式。全都共享，共享就不再共享：每段样式都允许多个组件依赖，改动影响面就无法判断；反过来全是私有，真正共享的那份也找不出来。私有样式一旦长在共享文件里，就只敢加不敢改。共享本身是一份承诺（reset、主题 token、父容器布局），改它等于同时改所有组件，说不清这份承诺就不该共享。
+静态样式全部落在**元素自己的一份 sheet** 里，节点只带语义 class（一个节点一个 class，没有规则选中的 class
+就是噪音）。内联只留给运行时才定得下来的值——本模块里只有 `ktjs-toc-toggle` 会内联，因为它改的是
+Docusaurus 自己的目录列与列表，那些节点在它的 shadow root 之外，本包的 class 到不了。不要顺手提取共享
+样式：全都共享，共享就不再共享（改动影响面无法判断）；反过来全是私有，真正共享的那份也找不出来。共享
+本身是一份承诺（reset、主题 token、两个分区共用的色带），改它等于同时改所有使用者。三个坑记在案：
+`important(…)` 只能进 `cssSheet` 的文本，直接赋给 `style.*` 会产出非法值被整条丢弃（要优先级用
+`style.setProperty(name, value, "important")`）；被 `:hover` / `@media` 覆盖的属性不能内联（内联优先级
+更高，状态永远不生效）；`::before` / `@keyframes` / `@supports` 根本没有内联形式。
 
 ### 默认 Shadow DOM
 

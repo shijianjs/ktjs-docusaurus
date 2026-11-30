@@ -14,9 +14,9 @@ import web.cssom.`var`
  * an Infima value, which is why light and dark mode work without a `[data-theme]` selector: custom
  * properties inherit into shadow trees, the values do not.
  *
- * Each hook is declared once and referenced by name — by inline styles through the [Color] aliases
- * below, and by a component's own sheet through `var(hook, fallback)`. The type argument is the value
- * the hook carries, so `var` can type its fallback too.
+ * Each hook is declared once and referenced by name — by the typed [Color] aliases below, and by a
+ * component's own sheet through `var(hook, fallback)`. The type argument is the value the hook
+ * carries, so `var` can type its fallback too.
  */
 internal val accentHook = CustomPropertyName<Color>("--ktjs-accent")
 
@@ -50,7 +50,7 @@ internal val subtleTextHook = CustomPropertyName<Color>("--ifm-color-emphasis-50
 
 internal val sectionTintHook = CustomPropertyName<Color>("--ktjs-section-tint")
 
-/** The accent hue, as an inline-style value: `var(--ktjs-accent, var(--ifm-color-primary))`. */
+/** The accent hue: `var(--ktjs-accent, var(--ifm-color-primary))`. */
 internal val accent: Color = `var`(accentHook, `var`(primaryColorHook))
 
 /** Chip / tinted-state background of the accent hue. */

@@ -1,27 +1,34 @@
-package io.github.shijianjs.ktjs.docusaurus.kit.browser
+package io.github.shijianjs.ktjs.docusaurus.kit.browser.home.hero
 
+import io.github.shijianjs.ktjs.docusaurus.kit.browser.KTJS_RESET
+import io.github.shijianjs.ktjs.docusaurus.kit.browser.accentHook
+import io.github.shijianjs.ktjs.docusaurus.kit.browser.accentSoftHook
+import io.github.shijianjs.ktjs.docusaurus.kit.browser.accentStrongHook
+import io.github.shijianjs.ktjs.docusaurus.kit.browser.outlineBorderHook
+import io.github.shijianjs.ktjs.docusaurus.kit.browser.primaryColorHook
+import io.github.shijianjs.ktjs.docusaurus.kit.browser.shadowHook
+import io.github.shijianjs.ktjs.dom.css.cssSheet
+import io.github.shijianjs.ktjs.dom.css.dsl.Pseudos
+import io.github.shijianjs.ktjs.dom.css.dsl.invoke
+import io.github.shijianjs.ktjs.dom.css.dsl.pseudos
+import io.github.shijianjs.ktjs.dom.element.invoke
+import io.github.shijianjs.ktjs.dom.element.unaryPlus
 import io.github.shijianjs.ktjs.dom.webcomponent.CustomElementAdapter
 import io.github.shijianjs.ktjs.dom.webcomponent.attachStyledShadow
 import io.github.shijianjs.ktjs.dom.webcomponent.attr.AttributeName
 import io.github.shijianjs.ktjs.dom.webcomponent.attr.attr
-import io.github.shijianjs.ktjs.dom.element.createElement
-import io.github.shijianjs.ktjs.dom.css.dsl.Pseudos
-import io.github.shijianjs.ktjs.dom.css.dsl.pseudo
-import io.github.shijianjs.ktjs.dom.css.dsl.pseudos
-import io.github.shijianjs.ktjs.dom.css.cssSheet
-import io.github.shijianjs.ktjs.dom.element.inlineStyle
+import io.github.shijianjs.ktjs.iconify.IconifyIconElement
+import io.github.shijianjs.ktjs.iconify.IconifyIconTagName
+import io.github.shijianjs.ktjs.iconify.StringOrIconifyIcon
+import kotlin.js.JsName
 import web.aria.AriaHidden
 import web.aria.`true`
-import io.github.shijianjs.ktjs.iconify.IconifyIconElement
-import io.github.shijianjs.ktjs.iconify.StringOrIconifyIcon
-import io.github.shijianjs.ktjs.iconify.IconifyIconTagName
-import kotlin.js.JsName
 import web.cssom.AlignItems
 import web.cssom.Border
 import web.cssom.BoxShadow
+import web.cssom.CSSStyleSheet
 import web.cssom.ClassName
 import web.cssom.Color
-import web.cssom.CSSStyleSheet
 import web.cssom.Display
 import web.cssom.JustifyContent
 import web.cssom.LineStyle
@@ -30,31 +37,20 @@ import web.cssom.None
 import web.cssom.Padding
 import web.cssom.PropertyName
 import web.cssom.Transition
-import web.cssom.TransitionProperty
 import web.cssom.TransitionTimingFunction
-import web.cssom.many
 import web.cssom.integer
+import web.cssom.many
 import web.cssom.number
 import web.cssom.px
+import web.cssom.rem
 import web.cssom.rgb
 import web.cssom.s
 import web.cssom.`var`
-import web.cssom.rem
-import web.dom.TagName
 import web.html.HTMLAnchorElement
 import web.html.HTMLSpanElement
 import web.html.HtmlTagName
 import web.window.WindowTarget
 import web.window._blank
-
-/**
- * The tag this element registers under, spelled at compile time.
- *
- * [KtjsHero] routes its children by tag name while the tags are still being defined, so it cannot read
- * `KtjsAction.tag` — that companion may not exist yet. Keep this in step with the generated
- * `KtjsActionDefaultReference()`.
- */
-internal const val KTJS_ACTION_TAG: String = "ktjs-action"
 
 /**
  * `kind` of a [`KtjsAction`]: `primary` is the filled pill, `secondary` the outlined one.
@@ -72,15 +68,26 @@ enum class ActionKind(internal val className: ClassName) {
  *
  * A call-to-action pill. `secondary` actions open in a new tab and carry an Iconify glyph; the glyph
  * is dropped when `icon` is empty. All three attributes are `attr` delegates, so the pill follows
- * them: the shadow tree is re-rendered from the new value, wherever the change came from.
+ * them: the named setters below update the node they own, wherever the change came from.
  *
- * The pill's box is inline on the anchor; its colours live in [SHEET] because `:hover` has to
- * change them, and an inline value would win over the hover rule.
+ * The pill's box and both colour schemes live in [SHEET]; nothing about it is inline, because
+ * `:hover` / `:focus-visible` have to repaint the same properties.
  */
 class KtjsAction : CustomElementAdapter() {
-    private val anchor: HTMLAnchorElement
-    private val labelElement: HTMLSpanElement
-    private val iconElement: IconifyIconElement
+    private val shadow = attachStyledShadow(KTJS_RESET, SHEET)
+
+    private val labelElement: HTMLSpanElement = HtmlTagName.span()
+
+    private val iconElement: IconifyIconElement = IconifyIconTagName.iconifyIcon {
+        classList.add(ICON)
+        ariaHidden = AriaHidden.`true`
+    }
+
+    private val anchor: HTMLAnchorElement = HtmlTagName.a {
+        classList.add(BUTTON)
+        +iconElement
+        +labelElement
+    }
 
     /** `kind`: which pill to paint; `secondary` also opens in a new tab. */
     @JsName("kind")
@@ -101,34 +108,9 @@ class KtjsAction : CustomElementAdapter() {
     /** `icon`: an Iconify name; blank removes the glyph from the pill. */
     @AttributeName("icon")
     @JsName("iconName")
-    var iconName: String by attr { change ->
-        applyIcon(change.newValue)
-    }
+    var iconName: String by attr { change -> applyIcon(change.newValue) }
 
     init {
-        val shadow = attachStyledShadow(HOME_RESET, SHEET)
-
-        labelElement = HtmlTagName.span.createElement()
-        iconElement = IconifyIconTagName.iconifyIcon.createElement {
-            inlineStyle.fontSize = 1.125.rem
-            ariaHidden = AriaHidden.`true`
-        }
-        anchor = HtmlTagName.a.createElement {
-            inlineStyle.apply {
-                display = Display.inlineFlex
-                alignItems = AlignItems.center
-                justifyContent = JustifyContent.center
-                columnGap = 0.5.rem
-                padding = Padding(0.7.rem, 1.6.rem)
-                borderRadius = 999.px
-                fontSize = 1.rem
-                fontWeight = integer(600)
-                lineHeight = number(1.4)
-                textDecorationLine = None.none
-            }
-            appendChild(iconElement)
-            appendChild(labelElement)
-        }
         shadow.appendChild(anchor)
     }
 
@@ -138,6 +120,7 @@ class KtjsAction : CustomElementAdapter() {
         super.connectedCallback()
     }
 
+    /** Switches the two schemes by class, and opens `secondary` in a new tab. */
     private fun applyKind(kind: ActionKind) {
         anchor.classList.remove(ActionKind.Primary.className, ActionKind.Secondary.className)
         anchor.classList.add(kind.className)
@@ -150,6 +133,7 @@ class KtjsAction : CustomElementAdapter() {
         }
     }
 
+    /** Points the glyph at [name], or takes it out of the pill when [name] is blank. */
     private fun applyIcon(name: String) {
         if (name.isBlank()) {
             iconElement.remove()
@@ -167,13 +151,26 @@ class KtjsAction : CustomElementAdapter() {
 // the tag, `define` upgrades the markup the page already spells, and the constructor therefore runs
 // while the companion is still initialising — a member read off it there would be null.
 
+/** The pill, its glyph, and the two schemes [ActionKind] switches between. */
+private val BUTTON: ClassName = ClassName("ktjs-button")
+private val ICON: ClassName = ClassName("ktjs-button-icon")
+
 /**
- * What the pill cannot express inline: the border (hovered through `border-color`), the
- * transition that animates it, and the two colour schemes with their `:hover` /
- * `:focus-visible` states.
+ * Everything the pill is: its box, the transition that animates a state change, and the two colour
+ * schemes with their `:hover` / `:focus-visible` states.
  */
 private val SHEET: CSSStyleSheet = cssSheet {
-    ":host > a" {
+    BUTTON {
+        display = Display.inlineFlex
+        alignItems = AlignItems.center
+        justifyContent = JustifyContent.center
+        columnGap = 0.5.rem
+        padding = Padding(0.7.rem, 1.6.rem)
+        borderRadius = 999.px
+        fontSize = 1.rem
+        fontWeight = integer(600)
+        lineHeight = number(1.4)
+        textDecorationLine = None.none
         border = Border(1.px, LineStyle.solid, Color.transparent)
         transition = many(
             Transition(PropertyName.backgroundColor, 0.2.s, TransitionTimingFunction.ease),
@@ -181,6 +178,10 @@ private val SHEET: CSSStyleSheet = cssSheet {
             Transition(PropertyName.color, 0.2.s, TransitionTimingFunction.ease),
             Transition(PropertyName.boxShadow, 0.2.s, TransitionTimingFunction.ease),
         )
+    }
+
+    ICON {
+        fontSize = 1.125.rem
     }
 
     ActionKind.Primary.className {

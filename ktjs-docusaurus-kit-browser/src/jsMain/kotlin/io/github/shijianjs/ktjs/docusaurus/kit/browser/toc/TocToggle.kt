@@ -1,15 +1,14 @@
-package io.github.shijianjs.ktjs.docusaurus.kit.browser
+package io.github.shijianjs.ktjs.docusaurus.kit.browser.toc
 
+import io.github.shijianjs.ktjs.dom.css.cssSheet
+import io.github.shijianjs.ktjs.dom.css.dsl.Pseudos
+import io.github.shijianjs.ktjs.dom.css.dsl.invoke
+import io.github.shijianjs.ktjs.dom.element.inlineStyle
+import io.github.shijianjs.ktjs.dom.element.invoke
+import io.github.shijianjs.ktjs.dom.element.setCustomProperty
 import io.github.shijianjs.ktjs.dom.webcomponent.CustomElementAdapter
 import io.github.shijianjs.ktjs.dom.webcomponent.attachStyledShadow
 import io.github.shijianjs.ktjs.dom.webcomponent.attr.attr
-import io.github.shijianjs.ktjs.dom.element.createElement
-import io.github.shijianjs.ktjs.dom.css.dsl.Pseudos
-import io.github.shijianjs.ktjs.dom.css.dsl.invoke
-import io.github.shijianjs.ktjs.dom.css.dsl.pseudos
-import io.github.shijianjs.ktjs.dom.css.cssSheet
-import io.github.shijianjs.ktjs.dom.element.inlineStyle
-import io.github.shijianjs.ktjs.dom.element.setCustomProperty
 import js.globals.globalThis
 import js.reflect.Reflect
 import kotlin.js.JsName
@@ -36,7 +35,6 @@ import web.cssom.PropertyName
 import web.cssom.Transition
 import web.cssom.TransitionTimingFunction
 import web.cssom.deg
-import web.cssom.important
 import web.cssom.integer
 import web.cssom.minus
 import web.cssom.number
@@ -50,7 +48,6 @@ import web.cssom.s
 import web.cssom.`var`
 import web.cssom.vh
 import web.dom.ElementId
-import web.dom.TagName
 import web.events.EventHandler
 import web.html.ButtonType
 import web.html.HTMLButtonElement
@@ -78,14 +75,18 @@ import web.storage.localStorage
  * Collapsing shrinks the column to a narrow strip instead of hiding it — the button lives in the
  * column, so hiding it would hide the only way back. Only the list is hidden inside the strip, and
  * the article is widened to the full row: hiding the list alone would leave the column's 25% empty,
- * because Infima sizes the article with `.col--9` rather than with a flex ratio. All of it is inline
- * style on the nodes involved, so the element needs no page-wide stylesheet.
+ * because Infima sizes the article with `.col--9` rather than with a flex ratio.
+ *
+ * Those three nodes are Docusaurus's, not this element's: they live outside the shadow root, so the
+ * rules that restyle them cannot come from [SHEET] and no class of this bundle reaches them. The
+ * switch is therefore written inline, on exactly the properties it changes — this is the one place
+ * in the bundle that inline style is not a compromise but the only handle there is.
  *
  * `collapsed` is the state: seeded from the stored preference on connect, toggled by the button, and
  * read again when the site rebuilds the layout and re-creates the element.
  */
 class KtjsTocToggle : CustomElementAdapter() {
-    private val button: HTMLButtonElement = HtmlTagName.button.createElement()
+    private val button: HTMLButtonElement = HtmlTagName.button { type = ButtonType.button }
 
     /** `hide-label`: the button's label while the list is expanded. */
     @JsName("hideLabel")
@@ -113,7 +114,6 @@ class KtjsTocToggle : CustomElementAdapter() {
 
     init {
         val shadow = attachStyledShadow(SHEET)
-        button.type = ButtonType.button
         button.onclick = EventHandler {
             collapsed = !collapsed
             storePreference(collapsed)
@@ -122,9 +122,7 @@ class KtjsTocToggle : CustomElementAdapter() {
     }
 
     override fun connectedCallback() {
-        column = parentElement
-        list = nextElementSibling as? HTMLElement
-        article = column?.previousElementSibling as? HTMLElement
+        pickLayoutNodes()
 
         // The attributes, then the preference: where the two disagree, the stored choice wins.
         super.connectedCallback()
@@ -142,6 +140,17 @@ class KtjsTocToggle : CustomElementAdapter() {
     override fun disconnectedCallback() {
         applyLayout(false)
         unpinList()
+        forgetLayoutNodes()
+    }
+
+    /** Reads the three nodes from the element's position; `null` when it stands alone. */
+    private fun pickLayoutNodes() {
+        column = parentElement
+        list = nextElementSibling as? HTMLElement
+        article = column?.previousElementSibling as? HTMLElement
+    }
+
+    private fun forgetLayoutNodes() {
         column = null
         list = null
         article = null
@@ -164,37 +173,42 @@ class KtjsTocToggle : CustomElementAdapter() {
         toc.style.removeProperty("max-height")
     }
 
+    /** Applies one of the two states; without a list there is nothing to collapse. */
     private fun applyLayout(value: Boolean) {
-        // Without a list there is nothing to collapse: the column and the article are only touched
-        // to give a hidden list's width away. Keeping this guard also makes a standalone toggle
-        // (connected somewhere without siblings) harmless.
-        val toc = list ?: return
+        if (list == null) return
+        if (value) collapse() else expand()
+    }
 
+    /** Narrows the column, hides the list inside it and gives the freed width to the article. */
+    private fun collapse() {
         column?.let { element ->
-            if (value) {
-                // Custom properties go through setCustomProperty: the typed index would land as an
-                // expando on the declaration instead of a declaration.
-                element.setCustomProperty(COLUMN_WIDTH, 2.5.rem)
-                element.inlineStyle.padding = Padding(0.px, 0.px)
-            } else {
-                element.setCustomProperty(COLUMN_WIDTH, null)
-                element.style.removeProperty("padding")
-            }
+            // Custom properties go through setCustomProperty: the typed index would land as an
+            // expando on the declaration instead of a declaration.
+            element.setCustomProperty(COLUMN_WIDTH, 2.5.rem)
+            element.inlineStyle.padding = Padding(0.px, 0.px)
         }
-
-        if (value) toc.inlineStyle.display = None.none else toc.style.removeProperty("display")
-
+        list?.inlineStyle?.display = None.none
         article?.let { element ->
             // Docusaurus pins the article to 75% with `!important` in a hashed CSS module, so the
-            // override needs the same priority: `important(…)` keeps the value typed and appends it.
-            if (value) {
-                element.inlineStyle.maxWidth = important(100.pct)
-            } else {
-                element.style.removeProperty("max-width")
-            }
+            // override needs the same priority. `important(…)` is not the tool here: it appends the
+            // flag to the *value* (`"100% !important"`), which CSSOM rejects when it is assigned to
+            // `style.maxWidth`, and the declaration silently disappears. The priority is its own
+            // argument on `setProperty`; the value keeps its type.
+            element.style.setProperty("max-width", 100.pct.toString(), "important")
         }
     }
 
+    /** Removes exactly what [collapse] wrote, so the theme's own values are back in charge. */
+    private fun expand() {
+        column?.let { element ->
+            element.setCustomProperty(COLUMN_WIDTH, null)
+            element.style.removeProperty("padding")
+        }
+        list?.style?.removeProperty("display")
+        article?.style?.removeProperty("max-width")
+    }
+
+    /** Writes the label and the two ARIA facts that follow the state. */
     private fun updateLabel() {
         val label = if (collapsed) showLabel else hideLabel
         button.ariaLabel = label
@@ -204,12 +218,17 @@ class KtjsTocToggle : CustomElementAdapter() {
         button.ariaExpanded = if (collapsed) AriaExpanded.`false` else AriaExpanded.`true`
 
         val toc = list ?: return
-        val id = toc.getAttribute("id").takeUnless { it.isNullOrEmpty() } ?: TOC_ID.also {
-            toc.id = ElementId(it)
-        }
-        // `aria-controls` has no string property in kotlin-browser (only `ariaControlsElements`),
-        // so the relationship id is the one place here that still has to be written as an attribute.
-        button.setAttribute("aria-controls", id)
+        // `aria-controls` has no string property in kotlin-browser (only `ariaControlsElements`), so
+        // the relationship id is the one place here that still has to be written as an attribute.
+        button.setAttribute("aria-controls", tocId(toc))
+    }
+
+    /** The list's own id, or one this element gives it; the theme's list usually has none. */
+    private fun tocId(toc: HTMLElement): String {
+        val existing = toc.getAttribute("id")
+        if (!existing.isNullOrEmpty()) return existing
+        toc.id = ElementId(TOC_ID)
+        return TOC_ID
     }
 
     private fun readPreference(): Boolean = try {
@@ -242,77 +261,80 @@ class KtjsTocToggle : CustomElementAdapter() {
 // Read from the element's constructor. They stay off the companion on purpose: its `init` defines
 // the tag, `define` upgrades the markup the page already spells, and the constructor therefore runs
 // while the companion is still initialising — a member read off it there would be null.
-    private val navbarHeight: Length =
-        `var`(CustomPropertyName<Length>("--ifm-navbar-height"), 0.px)
 
-    private val surfaceHook = CustomPropertyName<Color>("--ifm-background-surface-color")
-    private val textHook = CustomPropertyName<Color>("--ifm-font-color-base")
-    /** The column width is inline-only, so it is set through the typed custom-property slot. */
-    private val COLUMN_WIDTH: CustomPropertyName<Length> = CustomPropertyName("--ifm-col-width")
+/** The navbar height every offset is measured against; `0px` when the theme does not set it. */
+private val navbarHeight: Length =
+    `var`(CustomPropertyName<Length>("--ifm-navbar-height"), 0.px)
 
-    /**
-     * What the button cannot express inline, and what the state has to say about it: the pin
-     * (sticky, under the navbar), the pill with its hover, the arrow, and the arrow's rotation
-     * when collapsed.
-     */
-    private val SHEET: CSSStyleSheet = cssSheet {
-        ":host" {
-            position = Position.sticky
-            top = navbarHeight + 0.5.rem
-            zIndex = integer(1)
-            display = Display.flex
-            justifyContent = JustifyContent.end
-            marginBlockEnd = 0.5.rem
+/** Theme hooks this one element reads; they are its own, so they stay in its file. */
+private val surfaceHook = CustomPropertyName<Color>("--ifm-background-surface-color")
+private val textHook = CustomPropertyName<Color>("--ifm-font-color-base")
+
+/** The column width is inline-only, so it is set through the typed custom-property slot. */
+private val COLUMN_WIDTH: CustomPropertyName<Length> = CustomPropertyName("--ifm-col-width")
+
+/**
+ * What the button cannot express inline, and what the state has to say about it: the pin (sticky,
+ * under the navbar), the pill with its hover, the arrow, and the arrow's rotation when collapsed.
+ */
+private val SHEET: CSSStyleSheet = cssSheet {
+    ":host" {
+        position = Position.sticky
+        top = navbarHeight + 0.5.rem
+        zIndex = integer(1)
+        display = Display.flex
+        justifyContent = JustifyContent.end
+        marginBlockEnd = 0.5.rem
+    }
+
+    ":host([collapsed])" {
+        justifyContent = JustifyContent.center
+    }
+
+    ":host > button" {
+        display = Display.flex
+        alignItems = AlignItems.center
+        justifyContent = JustifyContent.center
+        width = 2.rem
+        height = 2.rem
+        padding = Padding(0.px, 0.px)
+        border = Border(0.px, None.none, Color.transparent)
+        borderRadius = 999.px
+        background = `var`(surfaceHook, NamedColor.white)
+        boxShadow = BoxShadow(0.px, 2.px, 8.px, rgb(0, 0, 0, 0.18))
+        opacity = number(0.85)
+        cursor = Cursor.pointer
+        color = `var`(textHook, NamedColor.black)
+
+        Pseudos.hover {
+            opacity = number(1.0)
         }
 
-        ":host([collapsed])" {
-            justifyContent = JustifyContent.center
-        }
-
-        ":host > button" {
-            display = Display.flex
-            alignItems = AlignItems.center
-            justifyContent = JustifyContent.center
-            width = 2.rem
-            height = 2.rem
-            padding = Padding(0.px, 0.px)
-            border = Border(0.px, None.none, Color.transparent)
-            borderRadius = 999.px
-            background = `var`(surfaceHook, NamedColor.white)
-            boxShadow = BoxShadow(0.px, 2.px, 8.px, rgb(0, 0, 0, 0.18))
-            opacity = number(0.85)
-            cursor = Cursor.pointer
-            color = `var`(textHook, NamedColor.black)
-
-            Pseudos.hover {
-                opacity = number(1.0)
-            }
-
-            Pseudos.before {
-                content = Content()
-                width = 0.45.rem
-                height = 0.45.rem
-                borderInlineStart = Border(2.px, LineStyle.solid, `var`(textHook, NamedColor.black))
-                borderBlockStart = Border(2.px, LineStyle.solid, `var`(textHook, NamedColor.black))
-                // A start/top corner rotated by 45° is the usual upward chevron; 135° turns the
-                // same corner into `›`, which is the direction the TOC collapses towards.
-                transform = rotate(135.deg)
-                transition = Transition(
-                    PropertyName.transform,
-                    0.15.s,
-                    TransitionTimingFunction.ease,
-                )
-            }
-        }
-
-        ":host([collapsed]) > button" {
-            Pseudos.before {
-                // Expanded is `›`, so the way back has to be `‹`: a reader who collapsed the
-                // column expects the control to point where the list will reappear.
-                transform = rotate(315.deg)
-            }
+        Pseudos.before {
+            content = Content()
+            width = 0.45.rem
+            height = 0.45.rem
+            borderInlineStart = Border(2.px, LineStyle.solid, `var`(textHook, NamedColor.black))
+            borderBlockStart = Border(2.px, LineStyle.solid, `var`(textHook, NamedColor.black))
+            // A start/top corner rotated by 45° is the usual upward chevron; 135° turns the same
+            // corner into `›`, which is the direction the TOC collapses towards.
+            transform = rotate(135.deg)
+            transition = Transition(
+                PropertyName.transform,
+                0.15.s,
+                TransitionTimingFunction.ease,
+            )
         }
     }
+
+    ":host([collapsed]) > button" {
+        Pseudos.before {
+            // Expanded is `›`, so the way back has to be `‹`: a reader who collapsed the column
+            // expects the control to point where the list will reappear.
+            transform = rotate(315.deg)
+        }
+    }
+}
 
 /**
  * `localStorage`, or `null` where the environment has no Web Storage.

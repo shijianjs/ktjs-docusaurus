@@ -63,8 +63,12 @@ kotlin {
 /**
  * `ktjs-dom-kit-ksp` writes the `…DefaultReference` each element's companion extends — the tag, the
  * `observedAttributes` array and the property-to-attribute table — from the class's `by attr`
- * declarations, plus one `<Prefix>CustomElements` object listing all of them. The elements below are
- * all `Ktjs…`, so the default `ktjs-` prefix spells their tags exactly as `HomeMarkup` does.
+ * declarations, plus one `<Prefix>CustomElements` object listing all of them. The elements are all
+ * `Ktjs…`, so the default `ktjs-` prefix spells their tags exactly as the MDX pages write them.
+ *
+ * The generated file lands in the element's own package, so an element never imports its reference;
+ * the registry lands in the package all of them share (`…kit.browser`), which is why `Registry.kt`
+ * can read it without an import either.
  *
  * The processor is a JVM artifact of its own, consumed from the same coordinates as the kit: a SNAPSHOT
  * arrives through `mavenLocal` when working across the two repositories.

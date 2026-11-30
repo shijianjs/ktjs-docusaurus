@@ -1,15 +1,23 @@
 package io.github.shijianjs.ktjs.docusaurus.kit.browser
 
+import io.github.shijianjs.ktjs.docusaurus.kit.browser.home.hero.KtjsAction
+import io.github.shijianjs.ktjs.docusaurus.kit.browser.home.hero.KtjsBadge
+import io.github.shijianjs.ktjs.docusaurus.kit.browser.home.hero.KtjsHero
+import io.github.shijianjs.ktjs.docusaurus.kit.browser.home.section.sections.KtjsFeature
+import io.github.shijianjs.ktjs.docusaurus.kit.browser.home.section.sections.KtjsFeatures
+import io.github.shijianjs.ktjs.docusaurus.kit.browser.home.section.sections.KtjsStep
 import io.github.shijianjs.ktjs.dom.element.createElement
 import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
+import kotlin.test.assertNotEquals
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import web.cssom.Auto
 import web.cssom.ClassName
+import web.cssom.getComputedStyle
 import web.cssom.Margin
 import web.cssom.px
 import web.dom.document
@@ -150,15 +158,19 @@ class HomeElementsTest {
         val shadow = assertNotNull(features.shadowRoot)
         val band = assertNotNull(shadow.querySelector(HtmlTagName.section))
         assertEquals("Why", shadow.querySelector(HtmlTagName.h2)!!.textContent)
-        assertEquals("", band.style.backgroundColor)
+        // The tint is a class on the band, and its rule lives in the shared sheet: the assertion is
+        // the computed colour, not an inline declaration the element would have to restate.
+        val untinted = getComputedStyle(band).backgroundColor
 
         features.setAttribute("tinted", "")
-        assertTrue(band.style.backgroundColor.isNotEmpty())
+        assertTrue(band.classList.contains(ClassName("is-tinted")))
+        assertNotEquals(untinted, getComputedStyle(band).backgroundColor)
 
         features.setAttribute("section-title", "Why this")
         features.removeAttribute("tinted")
         assertEquals("Why this", shadow.querySelector(HtmlTagName.h2)!!.textContent)
-        assertEquals("", band.style.backgroundColor)
+        assertFalse(band.classList.contains(ClassName("is-tinted")))
+        assertEquals(untinted, getComputedStyle(band).backgroundColor)
         assertFalse(features.hasAttribute("tinted"))
 
         document.body.removeChild(features)
