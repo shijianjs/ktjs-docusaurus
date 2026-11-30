@@ -203,11 +203,14 @@ Styles live where the element is written, in three grades:
 | Where | What goes there | Example |
 | --- | --- | --- |
 | the element's own sheet, plus one semantic class per node it paints (`cssSheet { … }` at file level) | everything static: box, spacing, type, colours, grid, and `:hover` / `::before` / `@media` / `@supports` | `ktjs-hero-logo` carries the float and the drop shadow; `ktjs-feature-card` carries its hover lift |
-| `inlineStyle` on a node | only a value that is decided at runtime | the TOC toggle's width and offset writes: the column and the list it restyles belong to Docusaurus, sit outside its shadow root, and no class of this bundle reaches them |
+| one sheet adopted on the document, for an element that restyles nodes outside its own shadow root | rules that start at that element and cannot match anything else | the TOC toggle's column / list / article rules in `toc/TocToggle.kt`: `:has()` finds the two columns, a sibling combinator the list, `[collapsed]` is the state |
 | the sheets every element adopts | what all of them need, or what the band of two sections genuinely shares | `box-sizing` and `:host { display: block }` in `Reset.kt`; the band in `home/section/Section.kt` |
 
 So a node carries a class and nothing else: the declarations are parsed once per element class and one
 sheet serves every instance, instead of N nodes each carrying a copy of the same `style` attribute.
+**No element of this bundle writes an inline style at all.** The case that used to need one — the TOC
+toggle changing Docusaurus's own columns — is expressed as page rules anchored on the element, so a
+rebuild under the toggle matches them again and removing the element simply stops them matching.
 
 Values are typed (`Display.flex`, `1.5.rem`, `Color("var(--ktjs-accent, …)")`, `clamp(…)`), never
 strings built by hand. `ktjs-dom-kit` exposes the mechanics: `HTMLElement.inlineStyle`, the element's

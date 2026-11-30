@@ -933,13 +933,21 @@ klibs.io 从 Maven Central 与 GitHub 自动抓取，无需提交元数据文件
   `<ktjs-toc-toggle>` 标签，按钮、存储的偏好和布局切换全在 `ktjs-docusaurus-kit-browser` 的元素里
   （kit 不能 import 它，那会在 Node prerender 时求值 `HTMLElement`，所以标签名按字面量跨边界重复一次，
   由 e2e 兜住）。元素不认 Docusaurus 选择器，只看自己的位置：`parentElement` 是目录列、
-  `nextElementSibling` 是列表、目录列的 `previousElementSibling` 是文章列。收起时这几处改的是**内联样式**
-  （列缩成 2.5rem 的窄条——不能整列隐藏，按钮就在里面；列表 `display: none`；文章列
-  `max-width: 100% !important`，因为 Docusaurus 在哈希 CSS module 里用 `max-width: 75% !important` 钉住
-  它），**没有** `document.head` 里的全局样式表、也没有 `body` 上的状态类；状态就是宿主上的 `collapsed`
-  属性。按钮自身的 sticky、胶囊、箭头旋转在该元素自己的 `cssSheet` 里。目录列是唯一既挨着目录、又在文章
+  `nextElementSibling` 是列表容器、目录列的 `previousElementSibling` 是文章列。
+
+  这三处**没有一行内联样式**：元素在第一次 connect 时把一份 sheet adopt 到 `document`
+  （`installPageRules()`，一次、幂等），位置关系写成选择器：`ktjs-toc-toggle + *` 是列表、
+  `:has(> ktjs-toc-toggle[collapsed] + *)` 是目录列、`:+ * > …` 那条是文章列。状态就是宿主上的
+  `collapsed` 属性。好处不是「少写几行」：路由重建目录时新节点自动命中同一条规则，元素被移除时规则
+  不再匹配、无需恢复；内联值则要 `disconnectedCallback` 逐条 `removeProperty`，还会在重建后丢掉。
+  两条实测约束：**所有选择器都必须从 `ktjs-toc-toggle` 起头**（否则就是无作用域的全局 CSS）；
+  **锚点要带属性而不是裸标签**——`ktjs-toc-toggle` 是类型选择器（0,0,1），主题给列表的 `top` 来自
+  类，裸标签会输，所以 pin 那条写成 `ktjs-toc-toggle:not([collapsed]) + *`。列缩成 2.5rem 的窄条
+  （不能整列隐藏，按钮就在里面），文章列同时要 `flex-grow: 1` + `max-width: 100% !important`
+  （Docusaurus 在哈希 CSS module 里用 `max-width: 75% !important` 钉住它，且 `flex` 简写里还是 75%）。
+  按钮自身的 sticky、胶囊、箭头旋转在该元素自己的 `cssSheet` 里。目录列是唯一既挨着目录、又在文章
   之外的位置；视口右下角是主题自带「回到顶部」按钮的地盘，放那里会重叠。按钮高度把目录的 sticky 偏移往下
-  顶，两者因此不会叠在一起。
+  顶，两者因此不会叠在一起——这由 `docs/src/jvmTest/.../TocToggleE2eTest.kt` 在真站上量矩形守住。
 
 ## 文档约定
 

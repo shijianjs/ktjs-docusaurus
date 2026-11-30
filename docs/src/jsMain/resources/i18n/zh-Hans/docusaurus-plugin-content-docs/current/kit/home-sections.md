@@ -189,11 +189,13 @@ headTags = arrayOf(
 | 位置 | 放什么 | 例子 |
 | --- | --- | --- |
 | 元素自己的一份 sheet + 每个节点一个语义 class（`cssSheet { … }`，与元素同一个文件） | 一切静态声明：盒模型、间距、字号、颜色、网格，以及 `:hover` / `::before` / `@media` / `@supports` | `ktjs-hero-logo` 承担浮动与投影；`ktjs-feature-card` 承担悬停抬起 |
-| 节点上的 `inlineStyle` | 只有运行时才定得下来的值 | TOC 折叠控件写的列宽与偏移：它改的目录列与列表属于 Docusaurus、在它的 shadow root 之外，本包的 class 到不了那里 |
+| 一份 adopt 到 `document` 的 sheet，给「要改自己 shadow root 之外节点」的元素用 | 从该元素起头、不可能命中别处的规则 | TOC 折叠控件在 `toc/TocToggle.kt` 里的三条规则：`:has()` 找两个列、兄弟组合器找列表、`[collapsed]` 是状态 |
 | 所有元素都 adopt 的 sheet | 所有元素都需要、或两个分区确实共享的 | `Reset.kt` 里的 `box-sizing` 与 `:host { display: block }`；两个分区共用的色带在 `home/section/Section.kt` |
 
 所以节点上只带 class：声明按元素类各解析一次、一份 sheet 服务所有实例，而不是 N 个节点各背一份同样的
-`style` 属性。
+`style` 属性。**本包的每个元素都不写内联样式**：原先唯一需要内联的场景（TOC 折叠控件改 Docusaurus 自己
+的两个列）改成了「锚在该元素上的页面规则」——控件下方被重建时新节点照样命中，控件被移除时规则自然不再
+匹配。
 
 取值都是有类型的（`Display.flex`、`1.5.rem`、`Color("var(--ktjs-accent, …)")`、`clamp(…)`），不手拼字符串。
 `ktjs-dom-kit` 提供两个机制：`HTMLElement.inlineStyle`，把元素自己的 `CSSStyleDeclaration` 看成
