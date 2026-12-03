@@ -3,7 +3,7 @@ import java.util.Properties
 import org.gradle.plugins.signing.SigningExtension
 
 plugins {
-    kotlin("jvm") version "2.4.21"
+    kotlin("jvm") version "2.5.0"
     `java-gradle-plugin`
     // `java-gradle-plugin` only contributes the `pluginMaven` and plugin-marker publications; the
     // publishing tasks, the repositories and the signatures come from these two. Central itself is

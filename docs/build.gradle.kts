@@ -43,7 +43,7 @@ kotlin {
             // to install it next to the site: no Kotlin code imports it, and the wrapper does not
             // bring it along with the Docusaurus packages it declares. Version from the same
             // lockstep anchor the wrapper uses — every `@docusaurus/*` package moves together.
-            implementation(npm("@docusaurus/theme-mermaid", docusaurusVersion))
+            npm("@docusaurus/theme-mermaid", docusaurusVersion)
         }
         jvmTest.dependencies {
             // Playwright's official Java library already includes the JUnit 5 integration; the

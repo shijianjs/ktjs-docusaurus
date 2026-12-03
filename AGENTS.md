@@ -117,7 +117,7 @@ npm 包拆模块的原因。
 
    - 默认 ES5 target 下编译成 `function X() { HTMLElement.call(this); }`，DOM 构造函数只接受 `new`，
      浏览器抛 `Please use the 'new' operator`。根构建已给所有 js target 设了
-     `compilerOptions { target = "es2015" }`（只有 `js { compilerOptions { target = "es2015" } }` 这种
+     `compilerOptions { target = "es2020" }`（只有 `js { compilerOptions { target = "es2020" } }` 这种
      写法有效；`freeCompilerArgs.addAll("-target", "es2015")` 放 extension 上无效）。
    - 到 es2015 类是真的了，但 Kotlin 会给**继承来的 external 成员生成自递归转发方法**：
 
@@ -321,20 +321,26 @@ npm 包拆模块的原因。
   文案塞回 Kotlin。
 - 确实需要组件树时（交互复杂、props 要计算），再引入第二个模块 + `pageFunctions`。
 
-### 等 Kotlin 2.5 再改的两件事
+### Kotlin 2.5 升级落地的四件事
 
-两件都在 2.5.0-Beta2 的 EAP 里，正式版发布后统一处理，涉及 `ktjs-*` 全系列（本仓库、vaadin、echarts、
-iconify、wrapper-template）：
+`ktjs-*` 全系列与 `kmp-*` 一起升到 2.5.0，2.5 解锁的两项现在都是默认做法：
 
-- **`target = "es2020"`**：2.4 只接受 `es5` / `es2015`（写 `es2020` 直接报 `Unsupported ECMA version`）。
-  2.5 新增 es2020，还顺带打开 `BigInt` 这类此前需要额外开关的特性。现在五个仓库里写死的
-  `target = "es2015"` 到时候一起换 —— 它只是「能表达 `class extends HTMLElement` 的最低档」，不是终点。
-- **`KotlinPublicationFormat.KOTLIN_ARCHIVE`**：KMP 库的平台构件打成单个 `.kar`，正对着 Maven Central 的
-  发布体积限制（官方例子：7539 文件 / 91 MB → 1036 文件 / 23 MB）。发布侧仍是 Experimental，消费侧已
-  对所有项目可用。开启方式：模块里 `kotlin { publishing { publicationFormat.set(...) } }`，或全局
-  `gradle.properties` 写 `kotlin.publicationFormat=KOTLIN_ARCHIVE`。
+- **`target = "es2020"`**：2.4 只接受 `es5` / `es2015`（写 `es2020` 直接报 `Unsupported ECMA version`）；
+  2.5 新增 `es2020`，所有 js target（库与 demo）统一用它。它仍是「能表达 `class extends HTMLElement`」的
+  最近一档，`es2015` 不再出现在仓库里。
+- **`KOTLIN_ARCHIVE`**：每个仓库的 `gradle.properties` 写 `kotlin.publicationFormat=KOTLIN_ARCHIVE`，平台构件
+  打成单个 `.kar.xz`，Maven Central 的文件数不再随 target 数增长。发布侧仍是 Experimental，消费侧要从
+  Kotlin 2.5 起才能读。
 
-在那之前不要为了「用新语法」去调 target：es2015 之上的收益只有语法糖，而 `es2020` 会直接让构建失败。
+升级时另外踩到、并且已经写进各仓根 `build.gradle.kts` / demo 脚本的两件事：
+
+- **`webpack-cli` 必须钉在 npm workspace 根**：2.5 把 CLI 声明成各 compilation 的 devDependency，npm 却把
+  `webpack` 提到根；`webpack` 的启动器按自身路径解析 CLI，于是每个 executable 报
+  `CLI for webpack must be installed`。根 `build.gradle.kts` 的 `tasks.withType<RootPackageJsonTask>` 往生成的
+  `package.json` 补 `webpack-cli`（版本与 KGP 2.5.0 生成的 devDependencies 一致），锁文件同时记录根条目。
+- **Karma 全部换成 Playwright 测试 DSL**：`github:Kotlin/karma` 的 git 依赖在 npm 11 下装不上
+  （`--allow-scripts is not allowed in project-scoped installs`）。库模块与 demo 的 `browser { }` 一律写成
+  `browser { test { chromium() } }`；demo 的 jsTest 没有用例，声明它只是为了让 Karma 不进 npm 树。
 
 ### Kotlin/JS 的 DCE 与跨模块代码
 
@@ -512,7 +518,7 @@ Gradle 9 / JDK 25。升级时注意 2.0 的插件 ID 是 `dev.detekt`，规则�
 - e2e 的静态服务器用 JDK `HttpServer` 自己控制 MIME：Docusaurus 的元素入口是 ES module，
   `.mjs` 返回 `application/octet-stream` 会被浏览器拒绝执行（症状是元素全部不升级、shadow 为空）。
   它同时剥掉 `/ktjs-docusaurus/` baseUrl 前缀，因此不必复制站点产物。
-- Playwright Java 的版本必须与 KGP 内置 npm Playwright 一致（2.4.21 → `1.61.0`），才能共用
+- Playwright Java 的版本必须与 KGP 内置 npm Playwright 一致（2.5.0 → `1.61.0`），才能共用
   `kotlinInstallPlaywrightBrowsers` 装的那份 Chromium；CI 的 `npx playwright install-deps chromium`
   只装系统依赖，浏览器仍由该任务下载。
 - 大文件或网络盘上 Gradle 的文件监听可能漏掉改动，`compileTestKotlinJs` 会误报 UP-TO-DATE；本机加

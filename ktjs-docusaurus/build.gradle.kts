@@ -48,22 +48,20 @@ kotlin {
             // page uses the official Kotlin binding instead of a hand-written createElement surface.
             api(libs.kotlin.browser)
             api(libs.kotlin.react)
-            implementation(npm("react", npmVersions.getValue("react")))
-            implementation(npm("react-dom", npmVersions.getValue("react-dom")))
+            npm("react", npmVersions.getValue("react"))
+            npm("react-dom", npmVersions.getValue("react-dom"))
 
             // Declared here so the npm workspace installs them next to the wrapper: the generated
             // configuration imports them at runtime and the docs site consumes them through it.
-            implementation(npm("@docusaurus/core", docusaurusVersion))
-            implementation(npm("@docusaurus/preset-classic", docusaurusVersion))
-            implementation(npm("prism-react-renderer", prismReactRendererVersion))
+            npm("@docusaurus/core", docusaurusVersion)
+            npm("@docusaurus/preset-classic", docusaurusVersion)
+            npm("prism-react-renderer", prismReactRendererVersion)
 
             // A theme is resolved by name from the generated configuration, so it has to be
             // installed next to the wrapper even though no Kotlin code imports it.
-            implementation(
-                npm(
-                    "@easyops-cn/docusaurus-search-local",
-                    npmVersions.getValue("@easyops-cn/docusaurus-search-local"),
-                ),
+            npm(
+                "@easyops-cn/docusaurus-search-local",
+                npmVersions.getValue("@easyops-cn/docusaurus-search-local"),
             )
         }
         jsTest.dependencies {

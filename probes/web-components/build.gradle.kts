@@ -32,9 +32,9 @@ kotlin {
         binaries.executable()
 
         compilerOptions {
-            // Kotlin/JS accepts es5 or es2015 only — `es2020` fails with "Unsupported ECMA version".
-            // es2015 is the first target that can express a real class, which custom elements need.
-            target = "es2015"
+            // Kotlin/JS accepts es5 or ES2020 only — `es2020` fails with "Unsupported ECMA version".
+            // ES2020 is the first target that can express a real class, which custom elements need.
+            target = "es2020"
         }
     }
 
@@ -52,8 +52,8 @@ kotlin {
             // The two halves of emotion's text pipeline: `serializeStyles` writes a rules object out as
             // declaration text, `stylis` resolves the nested selectors into flat rules. The version
             // pinned here is the one @emotion/cache itself pins.
-            implementation(npm("@emotion/serialize", "1.3.3"))
-            implementation(npm("stylis", "4.2.0"))
+            npm("@emotion/serialize", "1.3.3")
+            npm("stylis", "4.2.0")
         }
         jsTest.dependencies {
             implementation(kotlin("test"))

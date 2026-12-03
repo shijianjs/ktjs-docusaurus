@@ -9,7 +9,7 @@ sidebar_position: 1
 ## 来源与范围
 
 - 来源：本项目的需求清单（2026-11-08 起的需求对话）与 Docusaurus 3.10.2 的公开配置面。
-- 版本：`@docusaurus/*` 3.10.2；`@easyops-cn/docusaurus-search-local` 0.55.3；Kotlin 2.4.21；
+- 版本：`@docusaurus/*` 3.10.2；`@easyops-cn/docusaurus-search-local` 0.55.3；Kotlin 2.5.0；
   `kotlin-wrappers` 2026.11.0。
 - 核对日期：2026-11-12。
 - 范围：`ktjs-docusaurus` 仓库（wrapper、Gradle 插件、kit、`docs` 站点），以及 `ktjs-*` 系列的通用构建约定
@@ -118,12 +118,13 @@ sidebar_position: 1
 - 5.8 dom-kit 文档曾并入本站在 `dom-kit/` 分类下（overview / custom elements / attributes / styling /
   typed stylesheets）；2026-11-13 随模块一起迁到 `ktjs-dom-kit` 仓库的站点，本站只留导航栏那个外链
 
-## 6. 跨仓库构建约定（5 项：2 完成 / 2 待完成 / 1 保留）
+## 6. 跨仓库构建约定（5 项：4 完成 / 1 保留）
 
 - 6.1 `-Xir-dce=false`（本仓库、vaadin、echarts、iconify、wrapper-template）
-- 6.2 `target = "es2015"`（同上五个）
-- 6.3 Kotlin 2.5：`target = "es2020"` —— **待完成**，阻塞于 2.5 正式版
-- 6.4 Kotlin 2.5：`KOTLIN_ARCHIVE` 发布格式 —— **待完成**，同上
+- 6.2 `target = "es2020"`（同上五个，Kotlin 2.5 起全系列统一）
+- 6.3 Kotlin 2.5.0 升级 —— **完成**：全部 `ktjs-*` 与 `kmp-*` 仓库升到 2.5.0
+- 6.4 `KOTLIN_ARCHIVE` 发布格式 —— **完成**：各仓 `gradle.properties` 的
+  `kotlin.publicationFormat=KOTLIN_ARCHIVE`，平台构件打成单个 `.kar.xz`
 - 6.5 `probes/web-components` —— **保留**（原计划清理）。它是自定义元素行为的可复现探针，issue 关闭后
   仍然有用：以后再遇到 `connectedCallback` 不触发、原型链自递归桥、`@JsName` 改名这几类问题时不必重建
   最小工程。不参与发布与 Dokka。

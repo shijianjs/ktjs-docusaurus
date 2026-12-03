@@ -1,5 +1,6 @@
 import java.util.zip.ZipFile
 import org.gradle.jvm.tasks.Jar
+import org.jetbrains.kotlin.gradle.ExperimentalJsTestDsl
 
 plugins {
     kotlin("multiplatform")
@@ -55,7 +56,14 @@ val stageBrowserBundle = tasks.register<Sync>("stageBrowserBundle") {
 kotlin {
     js {
         useEsModules()
-        browser()
+        browser {
+            // Karma is deprecated and its git dependency no longer installs under npm 11; the
+            // Playwright-backed test DSL is the replacement. See the note in AGENTS.md.
+            @OptIn(ExperimentalJsTestDsl::class)
+            test {
+                chromium()
+            }
+        }
         binaries.library()
     }
 

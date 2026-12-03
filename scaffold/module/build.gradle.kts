@@ -39,7 +39,7 @@ kotlin {
 
     sourceSets {
         jsMain.dependencies {
-            implementation(npm("__NPM_PACKAGE__", upstreamVersion))
+            npm("__NPM_PACKAGE__", upstreamVersion)
 
             // Uncomment for packages whose API exposes DOM types. Public declarations must then use
             // kotlin-browser's web.* types, never org.w3c.dom.* or kotlinx.browser.*.
