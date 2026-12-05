@@ -21,7 +21,7 @@ kotlin-wrappers = "2026.11.2"
 
 # The React wrapper carries the upstream npm version after the wrappers version:
 # `{kotlin-wrappers}-{react}`.
-react = "2026.11.4-19.3.1"
+react = "2026.11.5-19.3.1"
 
 # The Playwright end-to-end suite of the docs site (JUnit 5). Its version has to match the npm
 # Playwright bundled with the Kotlin Gradle Plugin, so both browser suites share one download.
