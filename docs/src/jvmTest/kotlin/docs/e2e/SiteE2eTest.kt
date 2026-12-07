@@ -136,7 +136,7 @@ class SiteE2eTest {
             """() => {
                 const badge = document.createElement('ktjs-badge');
                 badge.setAttribute('href', 'https://example.com');
-                badge.setAttribute('src', 'img/ktjs-docusaurus-logo.png');
+                badge.setAttribute('src', 'img/ktjs-docusaurus-logo.svg');
                 badge.setAttribute('alt', 'build badge');
                 badge.id = 'e2e-badge';
                 document.body.appendChild(badge);
@@ -144,7 +144,7 @@ class SiteE2eTest {
         )
 
         assertThat(page.locator("#e2e-badge img")).hasAttribute("alt", "build badge")
-        assertTrue(page.attributeOf("#e2e-badge img", "src")!!.endsWith("img/ktjs-docusaurus-logo.png"))
+        assertTrue(page.attributeOf("#e2e-badge img", "src")!!.endsWith("img/ktjs-docusaurus-logo.svg"))
 
         page.setAttribute("#e2e-badge", "alt", "changed")
         assertThat(page.locator("#e2e-badge img")).hasAttribute("alt", "changed")

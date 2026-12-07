@@ -80,7 +80,7 @@ fun docusaurusConfig(): Config = unsafeJso {
     tagline = "Documentation sites as Kotlin/JS projects"
     url = SITE_URL
     baseUrl = SITE_BASE_URL
-    favicon = "img/ktjs-docusaurus-logo.png"
+    favicon = "img/ktjs-docusaurus-logo.svg"
     trailingSlash = true
     onBrokenLinks = ReportingSeverities.`throw`
 
@@ -178,7 +178,7 @@ fun docusaurusConfig(): Config = unsafeJso {
             // The same file the favicon uses, so the navbar logo costs no extra download; `alt` is
             // left out because Docusaurus marks it decorative when the navbar also shows the title.
             logo = unsafeJso<NavbarLogo> {
-                src = "img/ktjs-docusaurus-logo.png"
+                src = "img/ktjs-docusaurus-logo.svg"
                 width = StringOrDouble(32.0)
                 height = StringOrDouble(32.0)
             }

@@ -234,7 +234,7 @@ private val SHEET: CSSStyleSheet = cssSheet {
 
 ```kotlin
 val hero = KtjsHero.NAME {
-    logoSrc = "img/ktjs-docusaurus-logo.png"
+    logoSrc = "img/ktjs-docusaurus-logo.svg"
     titleText = "my-project"
     +KtjsAction.NAME {
         kind = ActionKind.Primary

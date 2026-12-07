@@ -4,11 +4,13 @@ description: Documentation sites as Kotlin/JS projects
 hide_table_of_contents: true
 ---
 
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
 {/* The `<ktjs-…>` tags are turned into the kit's sections by the site's client module, which runs
     after every route change. `href`s stay relative so the same page works under both locale
     prefixes (`/ktjs-docusaurus/` and `/ktjs-docusaurus/zh-Hans/`). */}
 
-<ktjs-hero logo-src="img/ktjs-docusaurus-logo.png" title="ktjs-docusaurus" tagline="Documentation sites as Kotlin/JS projects">
+<ktjs-hero logo-src={useBaseUrl('/img/ktjs-docusaurus-logo.svg')} title="ktjs-docusaurus" tagline="Documentation sites as Kotlin/JS projects">
 
 <ktjs-action kind="primary" href="docs/intro">Get started</ktjs-action>
 

@@ -1,0 +1,454 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 1024 1024" version="1.1" id="svg66" xmlns:svg="http://www.w3.org/2000/svg" role="img" aria-label="ktjs-docusaurus logo">
+  <title>ktjs-docusaurus logo</title>
+  <defs
+     id="defs26">
+    <linearGradient
+       id="backdrop"
+       x1="0"
+       y1="0"
+       x2="0"
+       y2="1">
+      <stop
+         offset="0"
+         stop-color="#e4e8fc"
+         id="stop1" />
+      <stop
+         offset="1"
+         stop-color="#e9ecfc"
+         id="stop2" />
+    </linearGradient>
+    <linearGradient
+       id="breath"
+       x1="0"
+       y1="0"
+       x2="1"
+       y2="1">
+      <stop
+         stop-color="#a2b4f2"
+         id="stop3" />
+      <stop
+         offset="1"
+         stop-color="#9aaff0"
+         id="stop4" />
+    </linearGradient>
+    <linearGradient
+       id="featherShade"
+       x1="0"
+       y1="0"
+       x2="1"
+       y2="1">
+      <stop
+         stop-color="#0b4d49"
+         id="stop5" />
+      <stop
+         offset="1"
+         stop-color="#0c5e52"
+         id="stop6" />
+    </linearGradient>
+    <linearGradient
+       id="headShade"
+       x1="0"
+       y1="0"
+       x2="1"
+       y2="1">
+      <stop
+         stop-color="#62dc94"
+         id="stop7" />
+      <stop
+         offset="1"
+         stop-color="#4dce8d"
+         id="stop8" />
+    </linearGradient>
+    <linearGradient
+       id="beakShade"
+       x1="0"
+       y1="0"
+       x2="1"
+       y2="1">
+      <stop
+         stop-color="#062b4c"
+         id="stop9" />
+      <stop
+         offset="1"
+         stop-color="#00274e"
+         id="stop10" />
+    </linearGradient>
+    <linearGradient
+       id="greenWing"
+       x1="0"
+       y1="0"
+       x2="1"
+       y2="1">
+      <stop
+         stop-color="#2bc4f7"
+         id="stop11" />
+      <stop
+         offset="1"
+         stop-color="#2e50ff"
+         id="stop12" />
+    </linearGradient>
+    <linearGradient
+       id="wingColor"
+       x1="0"
+       y1="1"
+       x2=".65"
+       y2="0">
+      <stop
+         stop-color="#bc4ce8"
+         id="stop13" />
+      <stop
+         offset="1"
+         stop-color="#ff9e28"
+         id="stop14" />
+    </linearGradient>
+    <linearGradient
+       id="pageShade"
+       x1="0"
+       y1="0"
+       x2="1"
+       y2="1">
+      <stop
+         stop-color="#fcfcfc"
+         id="stop15" />
+      <stop
+         offset="1"
+         stop-color="#fbfaf8"
+         id="stop16" />
+    </linearGradient>
+    <linearGradient
+       id="pageEdge"
+       x1="0"
+       y1="0"
+       x2="1"
+       y2="1">
+      <stop
+         stop-color="#c8cbdf"
+         id="stop17" />
+      <stop
+         offset="1"
+         stop-color="#b6bdd2"
+         id="stop18" />
+    </linearGradient>
+    <linearGradient
+       id="orangeArrow"
+       x1="196.72652"
+       y1="867.03106"
+       x2="458.51126"
+       y2="605.24632"
+       gradientTransform="scale(1.047139,0.95498309)"
+       gradientUnits="userSpaceOnUse">
+      <stop
+         stop-color="#ac4cf2"
+         id="stop19" />
+      <stop
+         offset="1"
+         stop-color="#ff9f2b"
+         id="stop20" />
+    </linearGradient>
+    <linearGradient
+       id="greenArrow"
+       x1="208.08754"
+       y1="819.69348"
+       x2="484.99044"
+       y2="542.79058"
+       gradientTransform="scale(0.98996797,1.0101337)"
+       gradientUnits="userSpaceOnUse">
+      <stop
+         stop-color="#3548ff"
+         id="stop21" />
+      <stop
+         offset="1"
+         stop-color="#20b6f4"
+         id="stop22" />
+    </linearGradient>
+    <linearGradient
+       id="eyeShade"
+       x1="0"
+       y1="0"
+       x2="1"
+       y2="1">
+      <stop
+         stop-color="#00284b"
+         id="stop23" />
+      <stop
+         offset="1"
+         stop-color="#062b4c"
+         id="stop24" />
+    </linearGradient>
+    <linearGradient
+       id="orbShade"
+       x1="0"
+       y1="0"
+       x2="1"
+       y2="1">
+      <stop
+         stop-color="#58db94"
+         id="stop25" />
+      <stop
+         offset="1"
+         stop-color="#4bd28c"
+         id="stop26" />
+    </linearGradient>
+  </defs>
+  <g
+     id="background">
+    <rect
+       x="86"
+       y="179"
+       width="855"
+       height="427"
+       rx="57"
+       fill="url(#backdrop)"
+       stroke="#b1bff3"
+       stroke-width="4"
+       id="rect26" />
+  </g>
+  <g
+     id="decorative-dots">
+    <circle
+       cx="139"
+       cy="234"
+       r="18"
+       fill="#ff6c54"
+       id="circle26" />
+    <circle
+       cx="190"
+       cy="234"
+       r="18"
+       fill="#ffc52e"
+       id="circle27" />
+    <circle
+       cx="241"
+       cy="234"
+       r="18"
+       fill="#2fbe83"
+       id="circle28" />
+  </g>
+  <g
+     id="rear-feathers">
+    <path
+       d="M211 490C182 472 178 441 196 418 207 403 230 397 256 392 234 374 218 352 222 328 226 302 253 289 302 290 283 266 272 240 285 218 297 194 326 190 367 197 355 166 359 138 373 122 398 98 443 110 468 126 477 132 484 139 492 148L578 413 603 479C624 488 640 502 651 524L598 586 545 588 210 499Z"
+       fill="url(#featherShade)"
+       stroke="#0b4250"
+       stroke-width="6"
+       id="path28" />
+  </g>
+  <g
+     id="bird-head-and-cheek">
+    <path
+       d="M242 489C258 436 276 375 306 316 338 250 380 202 433 171 474 147 534 129 578 129 640 126 682 161 700 225 735 241 750 277 740 315 737 328 732 336 726 342L678 349C666 360 666 378 679 392 689 402 695 410 692 422 687 448 666 466 635 474 622 478 610 480 598 482 614 491 632 503 643 518L596 563 546 577C508 557 474 547 442 537Z"
+       fill="url(#headShade)"
+       id="path29" />
+    <path
+       d="M242 489C258 436 276 375 306 316 338 250 380 202 433 171 474 147 534 129 578 129 640 126 682 161 700 225 735 241 750 277 740 315 737 328 732 336 726 342"
+       fill="none"
+       stroke="#0b4d4c"
+       stroke-width="6"
+       id="path30" />
+    <path
+       d="M678 349C666 360 666 378 679 392 689 402 695 410 692 422 687 448 666 466 635 474 622 478 610 480 598 482 614 491 632 503 643 518"
+       fill="none"
+       stroke="#0b4d4c"
+       stroke-width="6"
+       id="path31" />
+  </g>
+  <g
+     id="beak">
+    <path
+       d="M528 354C534 374 550 394 570 406 598 422 638 427 674 418 680 416 682 422 678 430 666 454 622 471 574 470 566 469 566 476 570 484L592 551 546 577C522 563 508 554 488 546 475 507 452 482 415 467 419 432 434 399 458 384 480 371 500 374 518 386 538 400 558 414 578 422 546 404 530 382 528 354Z"
+       fill="#fff3d6"
+       id="path32" />
+    <path
+       d="M512 454C532 462 554 467 575 468 566 470 566 476 570 484L578 504C550 508 526 488 512 454Z"
+       fill="#d8cfb9"
+       id="path33" />
+    <path
+       d="M528 354C534 374 550 394 570 406 598 422 638 427 674 418 680 416 682 422 678 430 666 454 622 471 574 470 566 469 566 476 570 484L592 551"
+       fill="none"
+       stroke="#0b4d4c"
+       stroke-width="6"
+       id="path34" />
+    <path
+       d="M528 341C534 340 538 343 543 347 546 350 551 349 558 349L726 341C729 341 730 338 730 335L728 347C726 351 722 353 716 353L555 358C546 358 542 355 535 353 532 359 527 362 522 358 516 353 520 344 528 341Z"
+       fill="url(#beakShade)"
+       id="path35" />
+  </g>
+  <g
+     id="face">
+    <ellipse
+       cx="504"
+       cy="273"
+       rx="31"
+       ry="46"
+       fill="url(#eyeShade)"
+       id="ellipse35" />
+    <ellipse
+       cx="508"
+       cy="255"
+       rx="13"
+       ry="14"
+       fill="#fafafd"
+       id="ellipse36" />
+    <path
+       d="M624 258C629 255 636 258 641 263 646 268 648 274 644 279 641 285 634 284 628 281 623 278 620 271 620 266 620 262 621 260 624 258Z"
+       fill="#0c5b50"
+       id="path36" />
+    <path
+       d="M696 252C702 250 709 253 711 259 714 266 710 273 705 276 699 278 693 275 691 270 688 264 690 256 696 252Z"
+       fill="#0b5b50"
+       id="path37" />
+    <path
+       d="M608 358 651 356C646 370 641 386 632 386 622 386 614 371 608 358Z"
+       fill="#fafafd"
+       id="path38" />
+    <path
+       d="M675 356 718 354C714 367 709 382 701 383 690 385 682 370 675 356Z"
+       fill="#fafbfc"
+       id="path39" />
+    <path
+       d="M675 356C682 370 690 385 701 383 709 382 714 367 718 354"
+       fill="none"
+       stroke="#eef0f5"
+       stroke-width="2"
+       id="path40" />
+  </g>
+  <g
+     id="expressive-bird-wing">
+    <path
+       d="M841 475C848 474 854 478 858 484L858 778C858 798 850 809 833 813 752 830 674 850 592 873 570 879 550 883 530 882 519 882 511 880 500 877L501 830 543 576C610 534 725 498 841 475Z"
+       fill="#0b3e58"
+       id="path41" />
+    <path
+       d="M842 494C850 491 862 497 862 510L862 779C862 798 854 807 838 811 754 830 674 850 590 874 570 880 550 882 530 878L532 592C614 546 735 510 842 494Z"
+       fill="url(#pageShade)"
+       id="path42" />
+    <path
+       d="M532 871C546 878 558 877 570 873 668 839 754 807 850 787 856 786 862 782 862 778 862 798 854 807 838 811 754 830 674 850 590 874 570 880 550 882 530 878Z"
+       fill="url(#pageEdge)"
+       id="path43" />
+  </g>
+  <g
+     id="book-pages">
+    <path
+       d="M166 517C166 503 174 494 190 497 312 513 470 546 530 578 539 583 543 586 550 586 557 586 561 582 570 577 631 542 754 506 837 488 851 485 862 492 862 507L862 783C862 798 854 807 838 811 754 830 674 850 590 874 570 880 550 882 530 880 510 878 498 874 479 870L190 816C173 813 166 804 166 789Z"
+       fill="url(#pageEdge)"
+       id="path44" />
+    <path
+       d="M166 517C166 503 174 494 190 497 312 513 470 546 530 578 539 583 543 586 550 586 557 586 561 582 570 577 631 542 754 506 837 488 851 485 862 492 862 507L862 777C862 786 856 790 847 792 756 810 674 833 590 861 570 868 550 878 530 878 510 877 494 872 477 868L190 814C173 811 166 803 166 789Z"
+       fill="url(#pageShade)"
+       id="path45" />
+    <path
+       d="M166 517C166 503 174 494 190 497 312 513 470 546 530 578 539 583 543 586 550 586 557 586 561 582 570 577 631 542 754 506 837 488 851 485 862 492 862 507L862 777C862 786 856 790 847 792 756 810 674 833 590 861 570 868 550 878 530 878 510 877 494 872 477 868L190 814C173 811 166 803 166 789Z"
+       fill="none"
+       stroke="#05264a"
+       stroke-width="26"
+       stroke-linejoin="round"
+       id="path46" />
+  </g>
+  <g
+     id="book-page-details">
+    <path
+       d="M534 586C541 592 545 594 551 594 555 594 559 592 563 590V874C554 878 544 878 534 878Z"
+       fill="#c4c9dd"
+       opacity=".92"
+       id="path47" />
+    <path
+       d="M623 618C680 596 742 577 802 565 810 563 816 568 818 574 820 582 815 590 807 592 750 605 690 623 633 644 626 646 618 643 616 636 613 629 616 622 623 618Z"
+       fill="#b8bdcf"
+       id="path48" />
+    <path
+       d="M623 678C670 659 722 643 771 632 779 630 786 635 787 642 789 650 784 656 777 658 726 671 676 687 633 704 626 706 618 703 615 696 613 689 616 682 623 678Z"
+       fill="#b8bdcf"
+       id="path49" />
+    <path
+       d="M623 738C662 723 705 709 744 699 752 697 759 702 761 709 763 716 758 723 751 725 709 737 669 750 633 763 626 766 618 763 615 756 613 749 616 742 623 738Z"
+       fill="#b8bdcf"
+       id="path50" />
+    <path
+       d="M626 639C683 617 746 598 806 584M626 698C674 679 729 662 778 650M626 758C670 741 715 726 752 718"
+       fill="none"
+       stroke="#c4c8d6"
+       stroke-width="2"
+       opacity=".2"
+       id="path51" />
+  </g>
+  <g
+     id="left-spirit-orb">
+    <path
+       d="M135 577C170 574 203 605 206 650 210 695 182 731 142 732 104 734 71 706 67 663 63 620 94 579 135 577Z"
+       fill="#0a4d4b"
+       id="path52" />
+    <path
+       d="M136 586C169 584 197 611 199 651 202 689 178 722 142 724 108 726 82 701 77 664 73 626 99 589 136 586Z"
+       fill="none"
+       stroke="#0a5b52"
+       stroke-width="4"
+       id="path53" />
+    <path
+       d="M139 593C166 595 185 619 186 654 188 687 168 714 140 710 110 707 89 685 89 654 88 624 110 595 139 593Z"
+       fill="url(#orbShade)"
+       id="path54" />
+    <path
+       d="M143 639C157 636 171 637 181 632 186 640 186 646 186 650 170 650 154 646 143 639Z"
+       fill="#2daf7b"
+       id="path55" />
+    <path
+       d="M142 678C155 674 171 675 183 670 182 679 179 686 175 691 162 689 150 684 142 678Z"
+       fill="#2daf7b"
+       id="path56" />
+  </g>
+  <g
+     id="angular-ribbon"
+     transform="matrix(0.93989878,0,0,0.90938247,28.856099,49.684783)">
+    <path
+       d="m 206,561 c 0,-8 4,-15 13,-12 l 255,53 c 7,1 8,6 3,12 L 360.51695,727.3232 c 0,0 94.46706,115.92117 115.03396,139.3037 5.41815,6.1599 4.33796,11.00753 -3.95252,8.94805 C 443.51251,868.59798 260,828 260,828 l -42,-10 c -8,-2 -12,-5 -12,-14 z"
+       fill="url(#greenArrow)"
+       id="path57"
+       />
+    <path
+       d="m 206,740 161,-162 107,24 c 7,1 8,6 3,12 L 260,828 218,818 c -8,-2 -12,-5 -12,-14 z"
+       fill="url(#orangeArrow)"
+       id="path58"
+       />
+  </g>
+  <g
+     id="right-spirit-orb">
+    <path
+       d="M883 577C923 573 956 607 957 652 959 697 928 732 889 732 850 734 821 702 820 661 818 617 845 581 883 577Z"
+       fill="#0b4d4c"
+       id="path59" />
+    <path
+       d="M885 586C919 583 946 612 947 652 949 690 923 722 889 724 856 726 830 698 830 661 828 624 850 590 885 586Z"
+       fill="none"
+       stroke="#0b5b52"
+       stroke-width="4"
+       id="path60" />
+    <path
+       d="M886 593C915 594 936 619 937 653 938 686 917 712 889 712 860 713 839 689 839 658 838 626 858 597 886 593Z"
+       fill="url(#orbShade)"
+       id="path61" />
+    <path
+       d="M842 632C854 636 868 638 882 640 870 646 854 650 840 651 840 645 841 638 842 632Z"
+       fill="#2caf7c"
+       id="path62" />
+    <path
+       d="M841 672C855 675 868 676 882 678 870 685 855 689 845 690 843 684 842 678 841 672Z"
+       fill="#2caf7c"
+       id="path63" />
+  </g>
+  <g
+     id="forehead-spark">
+    <path
+       d="M802 303C806 306 808 310 805 315L777 343 804 368C809 372 808 378 805 382 802 386 797 386 792 382L759 350C755 346 755 340 760 335L791 305C795 301 799 299 802 303Z"
+       fill="url(#breath)"
+       id="path64" />
+    <path
+       d="M863 282C868 284 869 289 866 295L832 399C830 406 825 408 819 406 814 404 811 400 814 394L846 286C848 279 856 277 863 282Z"
+       fill="url(#breath)"
+       id="path65" />
+    <path
+       d="M873 302C876 299 881 300 885 303L915 334C921 339 921 345 916 350L882 382C878 386 873 386 869 382 866 378 866 373 870 369L897 343 871 317C867 313 866 307 869 304 870 302 871 302 873 302Z"
+       fill="url(#breath)"
+       id="path66" />
+  </g>
+</svg>
