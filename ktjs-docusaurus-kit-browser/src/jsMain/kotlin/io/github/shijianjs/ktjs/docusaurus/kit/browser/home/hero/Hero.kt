@@ -79,6 +79,7 @@ import web.html.HTMLImageElement
 import web.html.HTMLParagraphElement
 import web.html.HTMLElement
 import web.html.HtmlTagName
+import web.cssom.`@media`
 
 /**
  * `<ktjs-hero logo-src="…" title="…" tagline="…">` with `<ktjs-action>` / `<ktjs-badge>` children.

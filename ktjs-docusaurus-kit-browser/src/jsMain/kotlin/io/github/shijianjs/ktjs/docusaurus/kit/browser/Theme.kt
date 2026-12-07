@@ -2,7 +2,7 @@ package io.github.shijianjs.ktjs.docusaurus.kit.browser
 
 import web.cssom.BoxShadow
 import web.cssom.Color
-import web.cssom.CustomPropertyName
+import web.cssom.PropertyName
 import web.cssom.rgb
 import web.cssom.`var`
 
@@ -18,37 +18,37 @@ import web.cssom.`var`
  * component's own sheet through `var(hook, fallback)`. The type argument is the value the hook
  * carries, so `var` can type its fallback too.
  */
-internal val accentHook = CustomPropertyName<Color>("--ktjs-accent")
+internal val accentHook = PropertyName<Color>("--ktjs-accent")
 
-internal val accentStrongHook = CustomPropertyName<Color>("--ktjs-accent-strong")
+internal val accentStrongHook = PropertyName<Color>("--ktjs-accent-strong")
 
-internal val accentSoftHook = CustomPropertyName<Color>("--ktjs-accent-soft")
+internal val accentSoftHook = PropertyName<Color>("--ktjs-accent-soft")
 
-internal val primaryColorHook = CustomPropertyName<Color>("--ifm-color-primary")
+internal val primaryColorHook = PropertyName<Color>("--ifm-color-primary")
 
-internal val cardBorderHook = CustomPropertyName<Color>("--ktjs-card-border")
+internal val cardBorderHook = PropertyName<Color>("--ktjs-card-border")
 
-internal val cardBackgroundHook = CustomPropertyName<Color>("--ktjs-card-bg")
+internal val cardBackgroundHook = PropertyName<Color>("--ktjs-card-bg")
 
-internal val surfaceColorHook = CustomPropertyName<Color>("--ifm-background-surface-color")
+internal val surfaceColorHook = PropertyName<Color>("--ifm-background-surface-color")
 
-internal val shadowHook = CustomPropertyName<BoxShadow>("--ktjs-shadow")
+internal val shadowHook = PropertyName<BoxShadow>("--ktjs-shadow")
 
-internal val outlineBorderHook = CustomPropertyName<Color>("--ktjs-outline-border")
+internal val outlineBorderHook = PropertyName<Color>("--ktjs-outline-border")
 
-internal val glowHook = CustomPropertyName<Color>("--ktjs-glow")
+internal val glowHook = PropertyName<Color>("--ktjs-glow")
 
-internal val glowWarmHook = CustomPropertyName<Color>("--ktjs-glow-warm")
+internal val glowWarmHook = PropertyName<Color>("--ktjs-glow-warm")
 
-internal val accentDeepHook = CustomPropertyName<Color>("--ktjs-accent-deep")
+internal val accentDeepHook = PropertyName<Color>("--ktjs-accent-deep")
 
-internal val accentBrightHook = CustomPropertyName<Color>("--ktjs-accent-bright")
+internal val accentBrightHook = PropertyName<Color>("--ktjs-accent-bright")
 
-internal val mutedTextHook = CustomPropertyName<Color>("--ifm-color-emphasis-700")
+internal val mutedTextHook = PropertyName<Color>("--ifm-color-emphasis-700")
 
-internal val subtleTextHook = CustomPropertyName<Color>("--ifm-color-emphasis-500")
+internal val subtleTextHook = PropertyName<Color>("--ifm-color-emphasis-500")
 
-internal val sectionTintHook = CustomPropertyName<Color>("--ktjs-section-tint")
+internal val sectionTintHook = PropertyName<Color>("--ktjs-section-tint")
 
 /** The accent hue: `var(--ktjs-accent, var(--ifm-color-primary))`. */
 internal val accent: Color = `var`(accentHook, `var`(primaryColorHook))

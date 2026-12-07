@@ -29,7 +29,7 @@ import web.cssom.CSSStyleSheet
 import web.cssom.Color
 import web.cssom.Content
 import web.cssom.Cursor
-import web.cssom.CustomPropertyName
+import web.cssom.PropertyName
 import web.cssom.Display
 import web.cssom.JustifyContent
 import web.cssom.Length
@@ -38,7 +38,6 @@ import web.cssom.NamedColor
 import web.cssom.None
 import web.cssom.Padding
 import web.cssom.Position
-import web.cssom.PropertyName
 import web.cssom.Selector
 import web.cssom.Transition
 import web.cssom.TransitionTimingFunction
@@ -66,6 +65,7 @@ import web.html.HtmlTagName
 import web.html.button
 import web.storage.Storage
 import web.storage.localStorage
+import web.cssom.set
 
 /**
  * `<ktjs-toc-toggle hide-label="…" show-label="…" storage-key="…">`
@@ -208,14 +208,14 @@ private var pageRulesInstalled = false
 
 /** The navbar height every offset is measured against; `0px` when the theme does not set it. */
 private val navbarHeight: Length =
-    `var`(CustomPropertyName<Length>("--ifm-navbar-height"), 0.px)
+    `var`(PropertyName<Length>("--ifm-navbar-height"), 0.px)
 
 /** Theme hooks this one element reads; they are its own, so they stay in its file. */
-private val surfaceHook = CustomPropertyName<Color>("--ifm-background-surface-color")
-private val textHook = CustomPropertyName<Color>("--ifm-font-color-base")
+private val surfaceHook = PropertyName<Color>("--ifm-background-surface-color")
+private val textHook = PropertyName<Color>("--ifm-font-color-base")
 
 /** The column width is page-level only, so it is written through the typed custom-property slot. */
-private val COLUMN_WIDTH: CustomPropertyName<Length> = CustomPropertyName("--ifm-col-width")
+private val COLUMN_WIDTH: PropertyName<Length> = PropertyName("--ifm-col-width")
 
 /**
  * Everything the button cannot say about itself, and the state's two variants: the pin (sticky, under
