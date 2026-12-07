@@ -15,7 +15,7 @@ group = "io.github.shijianjs"
 // Empty in a release build, `-SNAPSHOT` in a working tree: see the note in the root build script.
 @Suppress("UNCHECKED_CAST")
 val versionSuffix = rootProject.extra["versionSuffix"] as String
-version = "0.1.1$versionSuffix"
+version = "0.1.2$versionSuffix"
 description = "Reusable Kotlin/JS building blocks for Docusaurus sites: home sections and a TOC toggle."
 
 /**

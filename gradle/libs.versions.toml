@@ -34,7 +34,7 @@ junit-pioneer = "2.3.0"
 # The kit and its KSP processor carry independent versions in that build (0.2.0 vs 0.1.0), so they
 # get separate refs here: a single ref would pin the klib to the older 0.1.0 build, whose POM still
 # points at kotlin-wrappers 2026.11.1.
-ktjs-dom-kit = "0.2.0-SNAPSHOT"
+ktjs-dom-kit = "0.3.0"
 ktjs-dom-kit-ksp = "0.1.0"
 # The wrapper for `<iconify-icon>`, released rather than a SNAPSHOT: the kit-browser bundle only
 # needs the element, not a moving API.
