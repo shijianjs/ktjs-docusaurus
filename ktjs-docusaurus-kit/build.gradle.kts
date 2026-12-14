@@ -1,6 +1,7 @@
 import java.util.zip.ZipFile
 import org.gradle.jvm.tasks.Jar
 import org.jetbrains.kotlin.gradle.ExperimentalJsTestDsl
+import org.jetbrains.kotlin.gradle.plugin.KotlinPublicationFormat
 
 plugins {
     kotlin("multiplatform")
@@ -15,7 +16,7 @@ group = "io.github.shijianjs"
 // Empty in a release build, `-SNAPSHOT` in a working tree: see the note in the root build script.
 @Suppress("UNCHECKED_CAST")
 val versionSuffix = rootProject.extra["versionSuffix"] as String
-version = "0.1.2$versionSuffix"
+version = "0.1.3$versionSuffix"
 description = "Reusable Kotlin/JS building blocks for Docusaurus sites: home sections and a TOC toggle."
 
 /**
@@ -54,6 +55,16 @@ val stageBrowserBundle = tasks.register<Sync>("stageBrowserBundle") {
 }
 
 kotlin {
+    // The klib is part of this module's published contract: every consumer unzips the
+    // `ktjs-client/` directory out of it (see the note above), so the js artifact has to stay a
+    // plain `.klib` at the `-js` coordinate. The repository default,
+    // `kotlin.publicationFormat=KOTLIN_ARCHIVE`, would publish one `.kar.xz` per module instead and
+    // drop the `-js` coordinate — a consumer-side `zipTree` cannot read that archive, which is how
+    // every docs site broke on kit 0.1.2. This is the one module that opts out of the default.
+    publishing {
+        publicationFormat.set(KotlinPublicationFormat.LEGACY_MULTIPLE_PUBLICATIONS)
+    }
+
     js {
         useEsModules()
         browser {

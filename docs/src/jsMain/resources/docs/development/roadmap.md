@@ -124,7 +124,8 @@ sidebar_position: 1
 - 6.2 `target = "es2020"`（同上五个，Kotlin 2.5 起全系列统一）
 - 6.3 Kotlin 2.5.0 升级 —— **完成**：全部 `ktjs-*` 与 `kmp-*` 仓库升到 2.5.0
 - 6.4 `KOTLIN_ARCHIVE` 发布格式 —— **完成**：各仓 `gradle.properties` 的
-  `kotlin.publicationFormat=KOTLIN_ARCHIVE`，平台构件打成单个 `.kar.xz`
+  `kotlin.publicationFormat=KOTLIN_ARCHIVE`，平台构件打成单个 `.kar.xz`。唯一例外是
+  `ktjs-docusaurus-kit`：它的 klib 被消费仓解包取浏览器 bundle，必须保持传统 `.klib` 发布
 - 6.5 `probes/web-components` —— **保留**（原计划清理）。它是自定义元素行为的可复现探针，issue 关闭后
   仍然有用：以后再遇到 `connectedCallback` 不触发、原型链自递归桥、`@JsName` 改名这几类问题时不必重建
   最小工程。不参与发布与 Dokka。
