@@ -1,5 +1,7 @@
 # ktjs-docusaurus
 
+<p align="center"><img src="docs/src/jsMain/resources/static/img/ktjs-docusaurus-logo.svg" width="120" alt="ktjs-docusaurus"></p>
+
 用 Kotlin/JS 写 Docusaurus 站点：配置是 Kotlin，页面是 Markdown，构建是 Gradle。
 
 ```kotlin
