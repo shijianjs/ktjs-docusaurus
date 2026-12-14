@@ -1,5 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 1024 1024" version="1.1" id="svg40" xmlns:svg="http://www.w3.org/2000/svg" role="img" aria-label="ktjs-docusaurus logo">
-  <title>ktjs-docusaurus logo</title>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="1024"
+   height="1024"
+   viewBox="0 0 1024 1024"
+   version="1.1"
+   id="svg40"
+   sodipodi:docname="ktjs-docusaurus-logo.png_00001_-20261209-145749.svg"
+   inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview40"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     showgrid="false"
+     inkscape:zoom="2.2318058"
+     inkscape:cx="384.66609"
+     inkscape:cy="638.94449"
+     inkscape:window-width="1920"
+     inkscape:window-height="1010"
+     inkscape:window-x="1913"
+     inkscape:window-y="-6"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg40" />
   <defs
      id="defs12">
     <linearGradient
@@ -188,17 +218,19 @@
        fill="url(#poster-field)"
        d="m 208,563 c 0,-11 4,-16 15,-13 65,13 134,29 197,44 19,4 37,6 54,9 7,1 9,6 3,12 L 367.93187,719.03719 475.7611,863.57011 c 5.72132,9.40728 2.63699,12.01742 -8.00526,9.80231 L 260,825 c -25,-5 -52,-6 -52,-18 z"
        id="path27"
-       display="inline" />
+       style="display:inline;fill:url(#poster-field)"
+       sodipodi:nodetypes="sccccccccss" />
     <path
        fill="url(#poster-ribbon)"
        d="M 208,740 363.96739,581.13647 418,591 c 21,5 40,9 56,12 7,1 9,6 3,12 L 260,825 c -25,-5 -52,-6 -52,-18 z"
        id="path28"
-       display="inline" />
+       style="display:inline;fill:url(#poster-ribbon)"
+       sodipodi:nodetypes="ccccccsc" />
     <path
        fill="url(#poster-fold)"
        d="m 208,740 160,-162 50,13 c 21,5 40,9 56,12 7,1 9,6 3,12 L 260,825 c -25,-5 -52,-6 -52,-18 z"
        id="path29"
-       display="inline" />
+       style="display:inline;fill:url(#poster-fold)" />
   </g>
   <g
      id="page-text-lines">
