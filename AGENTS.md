@@ -331,6 +331,10 @@ npm 包拆模块的原因。
 - **`KOTLIN_ARCHIVE`**：每个仓库的 `gradle.properties` 写 `kotlin.publicationFormat=KOTLIN_ARCHIVE`，平台构件
   打成单个 `.kar.xz`，Maven Central 的文件数不再随 target 数增长。发布侧仍是 Experimental，消费侧要从
   Kotlin 2.5 起才能读。
+  **例外：`ktjs-docusaurus-kit` 模块单独设成 `LEGACY_MULTIPLE_PUBLICATIONS`**（`kotlin { publishing { … } }`）。
+  它的 klib 是已发布的契约——消费仓解包取 `ktjs-client/` 里的浏览器 bundle——而归档格式下只剩 `.kar.xz`、
+  `-js` 坐标也不存在，消费侧 `zipTree` 读不了。0.1.2 就是这么把 24 个 docs 站一起弄挂的；新增「消费方要解包
+  klib」的模块时，同样要退出归档格式。
 
 升级时另外踩到、并且已经写进各仓根 `build.gradle.kts` / demo 脚本的两件事：
 
