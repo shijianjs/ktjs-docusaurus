@@ -13,6 +13,9 @@ import web.cssom.Auto
 import web.cssom.CSSStyleSheet
 import web.cssom.ClassName
 import web.cssom.Display
+import web.cssom.block
+import web.cssom.constants.auto
+import web.cssom.inlineFlex
 import web.cssom.px
 import web.html.HTMLAnchorElement
 import web.html.HTMLImageElement
@@ -86,7 +89,7 @@ private val SHEET: CSSStyleSheet = cssSheet {
 
     IMAGE {
         display = Display.block
-        width = Auto.auto
+        width = auto
         height = 20.px
     }
 }

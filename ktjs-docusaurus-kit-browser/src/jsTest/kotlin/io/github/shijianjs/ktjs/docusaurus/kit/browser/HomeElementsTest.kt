@@ -15,7 +15,6 @@ import kotlin.test.assertNotEquals
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
-import web.cssom.Auto
 import web.cssom.ClassName
 import web.cssom.getComputedStyle
 import web.cssom.Margin
@@ -24,6 +23,7 @@ import web.dom.document
 import web.html.HTMLElement
 import web.html.HtmlTagName
 import web.window.window
+import web.cssom.constants.auto
 
 class HomeElementsTest {
 
@@ -190,7 +190,7 @@ class HomeElementsTest {
         val column = HtmlTagName.div.createElement {
             inlineStyle.apply {
                 width = 500.px
-                margin = Margin(0.px, Auto.auto)
+                margin = Margin(0.px, auto)
             }
         }
         val hero = KtjsHero.NAME.createElement()

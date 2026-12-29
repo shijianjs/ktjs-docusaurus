@@ -16,6 +16,7 @@ import kotlin.js.JsName
 import web.cssom.CSSStyleSheet
 import web.cssom.ClassName
 import web.cssom.Display
+import web.cssom.grid
 import web.cssom.px
 import web.cssom.rem
 import web.html.HTMLDivElement

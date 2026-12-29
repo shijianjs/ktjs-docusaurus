@@ -18,6 +18,8 @@ import web.cssom.CSSStyleSheet
 import web.cssom.ClassName
 import web.cssom.Display
 import web.cssom.Margin
+import web.cssom.constants.auto
+import web.cssom.grid
 import web.cssom.px
 import web.cssom.rem
 import web.html.HTMLDivElement
@@ -65,6 +67,6 @@ private val SHEET: CSSStyleSheet = cssSheet {
         rowGap = 1.rem
         columnGap = 1.rem
         maxWidth = 54.rem
-        margin = Margin(2.75.rem, Auto.auto, 0.px)
+        margin = Margin(2.75.rem, auto, 0.px)
     }
 }

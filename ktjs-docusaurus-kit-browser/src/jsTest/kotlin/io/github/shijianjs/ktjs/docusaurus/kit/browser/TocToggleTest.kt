@@ -16,6 +16,7 @@ import web.dom.document
 import web.html.HTMLButtonElement
 import web.html.HTMLElement
 import web.html.HtmlTagName
+import web.cssom.sticky
 
 /**
  * `<ktjs-toc-toggle>` checked in a real browser: attributes in, button and page layout out.

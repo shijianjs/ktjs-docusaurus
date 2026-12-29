@@ -26,9 +26,9 @@ import web.cssom.TransitionTimingFunction
 import web.cssom.many
 import web.cssom.px
 import web.cssom.rem
-import web.cssom.rgb
+import web.cssom.functions.rgb
 import web.cssom.s
-import web.cssom.`var`
+import web.cssom.functions.`var`
 import web.dom.document
 import web.html.HTMLElement
 

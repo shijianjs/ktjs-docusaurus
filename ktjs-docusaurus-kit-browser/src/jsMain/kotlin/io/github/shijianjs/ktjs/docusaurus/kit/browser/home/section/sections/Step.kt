@@ -35,24 +35,32 @@ import web.cssom.Color
 import web.cssom.Display
 import web.cssom.FlexDirection
 import web.cssom.LineStyle
-import web.cssom.NamedColor
 import web.cssom.None
 import web.cssom.Padding
 import web.cssom.PropertyName
 import web.cssom.Transition
 import web.cssom.TransitionTimingFunction
+import web.cssom.borderColor
+import web.cssom.boxShadow
+import web.cssom.center
+import web.cssom.column
+import web.cssom.constants.none
+import web.cssom.ease
+import web.cssom.flex
 import web.cssom.integer
 import web.cssom.many
 import web.cssom.number
 import web.cssom.pct
 import web.cssom.px
 import web.cssom.rem
-import web.cssom.rgb
+import web.cssom.functions.rgb
 import web.cssom.s
-import web.cssom.`var`
+import web.cssom.functions.`var`
+import web.cssom.solid
 import web.html.HTMLAnchorElement
 import web.html.HTMLSpanElement
 import web.html.HtmlTagName
+import web.cssom.color.white
 
 /**
  * `<ktjs-step href="…" title="…">details</ktjs-step>` — one link card in a [`KtjsNextSteps`] grid.
@@ -132,13 +140,13 @@ private val SHEET: CSSStyleSheet = cssSheet {
         padding = Padding(1.25.rem, 1.375.rem)
         borderRadius = 0.875.rem
         color = Color("inherit")
-        textDecorationLine = None.none
+        textDecorationLine = none
         border = Border(
             1.px,
             LineStyle.solid,
             `var`(cardBorderHook, rgb(127, 127, 127, 0.24)),
         )
-        backgroundColor = `var`(cardBackgroundHook, `var`(surfaceColorHook, NamedColor.white))
+        backgroundColor = `var`(cardBackgroundHook, `var`(surfaceColorHook, white))
         transition = many(
             Transition(PropertyName.borderColor, 0.2.s, TransitionTimingFunction.ease),
             Transition(PropertyName.boxShadow, 0.2.s, TransitionTimingFunction.ease),

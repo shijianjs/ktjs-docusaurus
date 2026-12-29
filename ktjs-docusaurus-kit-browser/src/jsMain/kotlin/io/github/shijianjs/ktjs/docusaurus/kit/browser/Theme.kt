@@ -3,8 +3,8 @@ package io.github.shijianjs.ktjs.docusaurus.kit.browser
 import web.cssom.BoxShadow
 import web.cssom.Color
 import web.cssom.PropertyName
-import web.cssom.rgb
-import web.cssom.`var`
+import web.cssom.functions.rgb
+import web.cssom.functions.`var`
 
 /**
  * The theme hooks the elements paint with, as typed custom property names.

@@ -17,7 +17,9 @@ import web.cssom.Margin
 import web.cssom.Padding
 import web.cssom.Selector
 import web.cssom.TextAlign
-import web.cssom.clamp
+import web.cssom.center
+import web.cssom.constants.auto
+import web.cssom.functions.clamp
 import web.cssom.em
 import web.cssom.minus
 import web.cssom.pct
@@ -108,7 +110,7 @@ internal val SECTION_BAND_SHEET: CSSStyleSheet = cssSheet {
 
     BODY {
         maxWidth = 72.rem
-        margin = Margin(0.px, Auto.auto)
+        margin = Margin(0.px, auto)
         paddingInline = clamp(1.rem, 4.vw, 1.5.rem)
     }
 

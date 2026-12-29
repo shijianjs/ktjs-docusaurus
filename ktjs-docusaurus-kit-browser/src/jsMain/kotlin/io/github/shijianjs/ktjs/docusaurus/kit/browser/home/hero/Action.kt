@@ -32,25 +32,35 @@ import web.cssom.Color
 import web.cssom.Display
 import web.cssom.JustifyContent
 import web.cssom.LineStyle
-import web.cssom.NamedColor
 import web.cssom.None
 import web.cssom.Padding
 import web.cssom.PropertyName
 import web.cssom.Transition
 import web.cssom.TransitionTimingFunction
+import web.cssom.backgroundColor
+import web.cssom.borderColor
+import web.cssom.boxShadow
+import web.cssom.center
+import web.cssom.color.transparent
+import web.cssom.constants.none
+import web.cssom.ease
+import web.cssom.inlineFlex
 import web.cssom.integer
 import web.cssom.many
 import web.cssom.number
 import web.cssom.px
 import web.cssom.rem
-import web.cssom.rgb
+import web.cssom.functions.rgb
 import web.cssom.s
-import web.cssom.`var`
+import web.cssom.functions.`var`
+import web.cssom.solid
 import web.html.HTMLAnchorElement
 import web.html.HTMLSpanElement
 import web.html.HtmlTagName
 import web.window.WindowTarget
 import web.window._blank
+import web.cssom.color.white
+import web.cssom.color
 
 /**
  * `kind` of a [`KtjsAction`]: `primary` is the filled pill, `secondary` the outlined one.
@@ -170,8 +180,8 @@ private val SHEET: CSSStyleSheet = cssSheet {
         fontSize = 1.rem
         fontWeight = integer(600)
         lineHeight = number(1.4)
-        textDecorationLine = None.none
-        border = Border(1.px, LineStyle.solid, Color.transparent)
+        textDecorationLine = none
+        border = Border(1.px, LineStyle.solid, transparent)
         transition = many(
             Transition(PropertyName.backgroundColor, 0.2.s, TransitionTimingFunction.ease),
             Transition(PropertyName.borderColor, 0.2.s, TransitionTimingFunction.ease),
@@ -187,12 +197,12 @@ private val SHEET: CSSStyleSheet = cssSheet {
     ActionKind.Primary.className {
         backgroundColor = `var`(accentHook, `var`(primaryColorHook))
         borderColor = `var`(accentHook, `var`(primaryColorHook))
-        color = NamedColor.white
+        color = white
 
         pseudos(Pseudos.hover, Pseudos.focusVisible) {
             backgroundColor = `var`(accentStrongHook, rgb(26, 95, 208))
             borderColor = `var`(accentStrongHook, rgb(26, 95, 208))
-            color = NamedColor.white
+            color = white
             boxShadow = `var`(
                 shadowHook,
                 BoxShadow(0.px, 10.px, 24.px, rgb(31, 111, 235, 0.24)),
@@ -201,7 +211,7 @@ private val SHEET: CSSStyleSheet = cssSheet {
     }
 
     ActionKind.Secondary.className {
-        backgroundColor = Color.transparent
+        backgroundColor = transparent
         borderColor = `var`(outlineBorderHook, rgb(127, 127, 127, 0.35))
         color = `var`(accentHook, `var`(primaryColorHook))
 

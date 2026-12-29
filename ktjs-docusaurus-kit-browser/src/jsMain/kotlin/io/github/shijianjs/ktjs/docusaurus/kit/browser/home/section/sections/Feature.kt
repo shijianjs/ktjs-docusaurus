@@ -35,23 +35,31 @@ import web.cssom.FlexDirection
 import web.cssom.JustifyContent
 import web.cssom.LineStyle
 import web.cssom.Margin
-import web.cssom.NamedColor
 import web.cssom.PropertyName
 import web.cssom.Transition
 import web.cssom.TransitionTimingFunction
+import web.cssom.borderColor
+import web.cssom.boxShadow
+import web.cssom.center
+import web.cssom.column
+import web.cssom.ease
+import web.cssom.flex
+import web.cssom.inlineFlex
 import web.cssom.integer
 import web.cssom.many
 import web.cssom.number
 import web.cssom.pct
 import web.cssom.px
 import web.cssom.rem
-import web.cssom.rgb
+import web.cssom.functions.rgb
 import web.cssom.s
-import web.cssom.`var`
+import web.cssom.functions.`var`
+import web.cssom.solid
 import web.html.HTMLHeadingElement
 import web.html.HTMLParagraphElement
 import web.html.HTMLElement
 import web.html.HtmlTagName
+import web.cssom.color.white
 
 /**
  * `<ktjs-feature icon="lucide:…" title="…">details</ktjs-feature>` — one card in a
@@ -132,7 +140,7 @@ private val SHEET: CSSStyleSheet = cssSheet {
             LineStyle.solid,
             `var`(cardBorderHook, rgb(127, 127, 127, 0.24)),
         )
-        backgroundColor = `var`(cardBackgroundHook, `var`(surfaceColorHook, NamedColor.white))
+        backgroundColor = `var`(cardBackgroundHook, `var`(surfaceColorHook, white))
         transition = many(
             Transition(PropertyName.borderColor, 0.2.s, TransitionTimingFunction.ease),
             Transition(PropertyName.boxShadow, 0.2.s, TransitionTimingFunction.ease),

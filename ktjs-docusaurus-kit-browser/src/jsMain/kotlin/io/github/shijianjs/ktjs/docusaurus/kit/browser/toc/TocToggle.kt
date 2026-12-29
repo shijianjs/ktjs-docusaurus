@@ -34,26 +34,35 @@ import web.cssom.Display
 import web.cssom.JustifyContent
 import web.cssom.Length
 import web.cssom.LineStyle
-import web.cssom.NamedColor
 import web.cssom.None
 import web.cssom.Padding
 import web.cssom.Position
 import web.cssom.Selector
 import web.cssom.Transition
 import web.cssom.TransitionTimingFunction
+import web.cssom.center
+import web.cssom.color.transparent
+import web.cssom.constants.none
 import web.cssom.deg
+import web.cssom.ease
+import web.cssom.end
+import web.cssom.flex
 import web.cssom.important
 import web.cssom.integer
 import web.cssom.minus
 import web.cssom.number
 import web.cssom.pct
 import web.cssom.plus
+import web.cssom.pointer
 import web.cssom.px
 import web.cssom.rem
-import web.cssom.rotate
-import web.cssom.rgb
+import web.cssom.functions.rotate
+import web.cssom.functions.rgb
 import web.cssom.s
-import web.cssom.`var`
+import web.cssom.functions.`var`
+import web.cssom.solid
+import web.cssom.sticky
+import web.cssom.transform
 import web.cssom.vh
 import web.dom.ElementId
 import web.dom.document
@@ -66,6 +75,8 @@ import web.html.button
 import web.storage.Storage
 import web.storage.localStorage
 import web.cssom.set
+import web.cssom.color.black
+import web.cssom.color.white
 
 /**
  * `<ktjs-toc-toggle hide-label="…" show-label="…" storage-key="…">`
@@ -242,13 +253,13 @@ private val SHEET: CSSStyleSheet = cssSheet {
         width = 2.rem
         height = 2.rem
         padding = Padding(0.px, 0.px)
-        border = Border(0.px, None.none, Color.transparent)
+        border = Border(0.px, none, transparent)
         borderRadius = 999.px
-        background = `var`(surfaceHook, NamedColor.white)
+        background = `var`(surfaceHook, white)
         boxShadow = BoxShadow(0.px, 2.px, 8.px, rgb(0, 0, 0, 0.18))
         opacity = number(0.85)
         cursor = Cursor.pointer
-        color = `var`(textHook, NamedColor.black)
+        color = `var`(textHook, black)
 
         Pseudos.hover {
             opacity = number(1.0)
@@ -258,8 +269,8 @@ private val SHEET: CSSStyleSheet = cssSheet {
             content = Content()
             width = 0.45.rem
             height = 0.45.rem
-            borderInlineStart = Border(2.px, LineStyle.solid, `var`(textHook, NamedColor.black))
-            borderBlockStart = Border(2.px, LineStyle.solid, `var`(textHook, NamedColor.black))
+            borderInlineStart = Border(2.px, LineStyle.solid, `var`(textHook, black))
+            borderBlockStart = Border(2.px, LineStyle.solid, `var`(textHook, black))
             // A start/top corner rotated by 45° is the usual upward chevron; 135° turns the same
             // corner into `›`, which is the direction the TOC collapses towards.
             transform = rotate(135.deg)
@@ -314,7 +325,7 @@ private fun pageRules(tag: String): CSSStyleSheet {
         }
 
         hiddenList {
-            display = None.none
+            display = none
         }
 
         // The column holding the toggle.

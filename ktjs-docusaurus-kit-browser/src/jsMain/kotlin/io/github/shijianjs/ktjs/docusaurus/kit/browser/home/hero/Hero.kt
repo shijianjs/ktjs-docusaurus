@@ -49,30 +49,51 @@ import web.cssom.Padding
 import web.cssom.Position
 import web.cssom.PropertyName
 import web.cssom.TextAlign
+import web.cssom.absolute
 import web.cssom.atrule.MediaType
 import web.cssom.atrule.PrefersReducedMotion
 import web.cssom.atrule.maxWidth
 import web.cssom.atrule.prefersReducedMotion
-import web.cssom.clamp
+import web.cssom.backgroundClip
+import web.cssom.block
+import web.cssom.center
+import web.cssom.clip
+import web.cssom.color.transparent
+import web.cssom.column
+import web.cssom.constants.auto
+import web.cssom.constants.none
+import web.cssom.easeInOut
+import web.cssom.flex
+import web.cssom.functions.clamp
 import web.cssom.deg
-import web.cssom.dropShadow
+import web.cssom.functions.dropShadow
 import web.cssom.em
 import web.cssom.ident
+import web.cssom.infinite
+import web.cssom.inlineBlock
 import web.cssom.integer
-import web.cssom.linearGradient
+import web.cssom.functions.linearGradient
+import web.cssom.isolate
+import web.cssom.keyframes
 import web.cssom.minus
+import web.cssom.atrule.noPreference
 import web.cssom.number
 import web.cssom.pct
 import web.cssom.px
+import web.cssom.relative
 import web.cssom.rem
-import web.cssom.rgb
+import web.cssom.functions.rgb
 import web.cssom.s
+import web.cssom.atrule.screen
 import web.cssom.stop
-import web.cssom.translatex
-import web.cssom.translatey
-import web.cssom.`var`
+import web.cssom.functions.translatex
+import web.cssom.functions.translatey
+import web.cssom.functions.`var`
 import web.cssom.and
+import web.cssom.stretch
+import web.cssom.text
 import web.cssom.vw
+import web.cssom.wrap
 import web.html.HTMLDivElement
 import web.html.HTMLHeadingElement
 import web.html.HTMLImageElement
@@ -219,7 +240,7 @@ private val SHEET: CSSStyleSheet = cssSheet {
             position = Position.absolute
             zIndex = integer(-1)
             borderRadius = 50.pct
-            pointerEvents = None.none
+            pointerEvents = none
         }
 
         Pseudos.before {
@@ -231,7 +252,7 @@ private val SHEET: CSSStyleSheet = cssSheet {
             background = radialGradient(
                 RadialGradientShape.Circle,
                 colorStop(glow),
-                stop(Color.transparent, 70.pct),
+                stop(transparent, 70.pct),
             )
         }
 
@@ -243,14 +264,14 @@ private val SHEET: CSSStyleSheet = cssSheet {
             background = radialGradient(
                 RadialGradientShape.Circle,
                 colorStop(glowWarm),
-                stop(Color.transparent, 70.pct),
+                stop(transparent, 70.pct),
             )
         }
     }
 
     INNER {
         maxWidth = 46.rem
-        margin = Margin(0.px, Auto.auto)
+        margin = Margin(0.px, auto)
     }
 
     STAGE {
@@ -261,8 +282,8 @@ private val SHEET: CSSStyleSheet = cssSheet {
     LOGO {
         display = Display.block
         width = clamp(7.rem, 16.vw, 10.rem)
-        height = Auto.auto
-        margin = Margin(0.px, Auto.auto)
+        height = auto
+        margin = Margin(0.px, auto)
         filter = dropShadow(0.px, 14.px, 28.px, glow)
     }
 
@@ -287,7 +308,7 @@ private val SHEET: CSSStyleSheet = cssSheet {
             )
             webkitBackgroundClip(BackgroundClip.text)
             backgroundClip = BackgroundClip.text
-            color = Color.transparent
+            color = transparent
             // `background-clip: text` only paints inside the padding box, so the tight line box
             // would leave the tail of "g" transparent; 0.06em was not enough at the clamped size.
             paddingBottom = 0.14.em
@@ -296,7 +317,7 @@ private val SHEET: CSSStyleSheet = cssSheet {
 
     TAGLINE {
         maxWidth = 34.rem
-        margin = Margin(1.25.rem, Auto.auto, 0.px)
+        margin = Margin(1.25.rem, auto, 0.px)
         fontSize = clamp(1.05.rem, 2.2.vw, 1.25.rem)
         lineHeight = number(1.65)
         color = mutedText
