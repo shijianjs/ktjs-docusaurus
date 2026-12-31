@@ -360,6 +360,10 @@ fun sidebars(): SidebarsConfig = unsafeJso<DocsSidebars> {
         development = arrayOf<SidebarItem>(
             unsafeJso {
                 type = SidebarItemTypes.doc
+                id = "development/quick-start"
+            },
+            unsafeJso {
+                type = SidebarItemTypes.doc
                 id = "development/roadmap"
             },
         )

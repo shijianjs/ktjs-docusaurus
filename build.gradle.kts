@@ -219,7 +219,7 @@ subprojects {
             licenses {
                 license {
                     name.set("MIT License")
-                    url.set("https://github.com/shijianjs/ktjs-docusaurus/blob/master/LICENSE")
+                    url.set("https://github.com/shijianjs/ktjs-docusaurus/blob/main/LICENSE")
                 }
             }
 

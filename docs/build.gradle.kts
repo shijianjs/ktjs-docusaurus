@@ -48,7 +48,7 @@ kotlin {
         jvmTest.dependencies {
             // Playwright's official Java library already includes the JUnit 5 integration; the
             // version has to match the npm Playwright bundled with the Kotlin Gradle Plugin so both
-            // reuse the Chromium installed by `kotlinInstallPlaywrightBrowsers`.
+            // reuse the Chromium installed by `kotlinInstallPlaywrightChromium`.
             implementation(libs.playwright)
             implementation(libs.junit.jupiter)
             implementation(libs.junit.pioneer)
@@ -97,7 +97,7 @@ tasks.register<Test>("e2eTest") {
     group = "verification"
     description = "Runs the Kotlin/JVM Playwright suite against the built Docusaurus site."
     useJUnitPlatform()
-    dependsOn("docusaurusBuild", ":ktjs-docusaurus-kit-browser:kotlinInstallPlaywrightBrowsers")
+    dependsOn("docusaurusBuild", ":ktjs-docusaurus-kit-browser:kotlinInstallPlaywrightChromium")
     testClassesDirs = jvmE2eCompilation.output.classesDirs
     classpath = files(jvmE2eCompilation.output.allOutputs, jvmE2eCompilation.runtimeDependencyFiles)
     systemProperty(
